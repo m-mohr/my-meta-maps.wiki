@@ -418,7 +418,7 @@ _On failure/error:_
 		"metadata": <searchInMetadata:boolean>
 	}
 
-*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching. `metadata` is only relevant when `q` is set.*
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is additionally used for searching. `metadata` is only relevant when `q` is set.*
 
 *Note: bbox and location/radius can't be used together.*
 
@@ -474,7 +474,7 @@ Optional parameters:
 		"metadata": <searchInMetadata:boolean>
 	}
 
-*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching. `metadata` is only relevant when `q` is set.*
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is additionally used for searching. `metadata` is only relevant when `q` is set.*
 
 Optional parameters:
 
@@ -524,7 +524,7 @@ Optional parameters:
 		"metadata": <searchInMetadata:boolean>
 	}
 
-*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching.*
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is additionally used for searching.*
 
 **Response**:
 
