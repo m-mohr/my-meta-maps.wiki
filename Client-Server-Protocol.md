@@ -1,19 +1,18 @@
-#0 Allgemeines
+#0 Preface
 
-##0.1 Versionierung
-Version 1.0.0
+Version 1.1.0
 
-**Änderungen:**
+**History of changes**
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
-2. ---
+2. 19.12.2014 18:00 - 1.1.0 - Changed POST requests to JSON format, changed user management requests and responses, added metadata search filter, added data types, bugfixes
 
-##0.2 Algemeine Definitionen
+**General definitions**
 
-+ `<name:datatype>` = Platzhalter mit Namen `name` und  Datentyp `datatype`
-+ Kein Resultat = Es wird ein leeres Array zurückgegeben.
++ `<name:datatype>` = Placeholder with the name `name` and the data type `datatype` (see below).
++ No result = An empty array will be returned.
 
-##0.3 Datentypen
+**Data types**
 + `string` = Beliebige Zeichenkette
 + `boolean` = Wahrheitswert, `true` oder `false`
 + `int` = Ganzzahliger Wert, z.B. `123`
@@ -23,19 +22,58 @@ Version 1.0.0
 + `datetime` = Datum/Zeit, in einem noch zu spezifizierenden Format
 + `html` = HTML-Code
 
-##0.4 Basis-URL
+**Base URL**
 
-Basis-URL der API: `http://<domain>/api/internal/`
+Base URL of the API is `http://<domain>/api/internal/`
 
-#1 Benutzerverwaltung
+#1 User management
 
-##1.1 Authentifizierung
+##1.1 Authentification / Log in
 
-**Anfrage**: siehe Kapitel 1.1.1 - 1.1.3
+**Status**: Partially specified (oauth method missing)
 
-**Antwort**:
+Available authentification methods are:
 
-_Bei Erfolg:_
++ `mmm` - My Meta Maps Account
++ `oauth` - Provider: facebook, github, twitter, google
++ `session` - Session hash
+
+**Request for mmm method**: 
+
+    POST auth/login/mmm
+    {
+        "credentials": {
+            "identifier": "<identifier:string>",
+            "password": "<password:sha1-hash>"
+        }
+    }
+    
+*Note: the identifier can be either the user name or the email adress.*
+
+**Request for oauth method (unspecified as of yet)**: 
+
+    POST auth/login/oauth
+    {
+        "credentials": {
+            "provider": "<provider:string>",
+            "key": "<key:string>"
+        }
+    }
+
+*Note: The provider must be one of the providers listed above.*
+
+**Request for session method**: 
+
+    POST auth/login/session
+    {
+        "credentials": {
+            "session": "<session-key:sha1-hash>"
+        }
+    }
+
+**Response for all methods**:
+
+_On success:_
 
 	HTTP 1.1 200 OK
 	{
@@ -51,121 +89,113 @@ _Bei Erfolg:_
 		}
 	}
 
-_Im Fehlerfall:_
+_On failure/error:_
 
     HTTP 1.1 403 Forbidden
     {}
 
-###1.1.1 mit MMM-Account
+###1.2 Log out
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage:** `GET /auth/login/<kennung:string>/<password:sha1-hash>` Kennung = Name oder E-Mail-Adresse
+**Request**: `GET /auth/logout/<session:string>`
 
-**Antwort:** siehe Antwort 1
-
-###1.1.2 mit externer Authentifizierung via OAuth
-
-**Status**: Unspezifiziert
-
-**Anfrage**: `GET /auth/<dienst:string>/<benutzerkennung?>`
-
-**Antwort**: siehe Antwort 1
-
-###1.1.3 mit Session-Hash (Keep-alive)
-
-**Status**: Spezifiziert
-
-**Anfrage**: `GET /auth/keepalive/<session:string>`
-
-**Antwort**: siehe Antwort 1
-
-###1.1.4 Abmelden
-
-**Status**: Spezifiziert
-
-**Anfrage**: `GET /auth/logout/<session:string>`
-
-**Antwort**:
+**Response**:
 
 	HTTP 1.1 200 OK
 	{}
 
-###1.1.5 Passwort zurücksetzen
+##1.3 Reset password
 
-####1.1.5.1 E-Mail mit Link zum Zurücksetzen des Passworts anfordern
+###1.3.1 Request email with a link to reset the password
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /auth/remind/request/<email:string>`
+**Request**: 
 
-**Antwort**:
+	POST /auth/remind/request/
+	{
+		"email": "<email:string>"
+	}
 
-_Bei Erfolg:_
+**Response**:
+
+_On success:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_Im Fehlerfall:_
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
 		"email": "<errorMessage:string>"
 	}
 
-####1.1.5.2 Benutzer mit dem temporären Passwort authentifizieren
+####1.3.2 Authenticate user with temporary access token to reset the password
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /auth/remind/verify/<tempPassword:string>`
+**Request**: `GET /auth/remind/verify/<token:string>`
 
-**Antwort**:
+**Response**:
 
-_Bei Erlaubnis:_
+_On success:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_Im Fehlerfall:_
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
 		"error": "<errorMessage:string>"
 	}
 
-##1.2 Registrierung
+##1.4 Registration
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**:
+**Request**:
 
-	POST /register
-	name=<name:string>&email=<email:string>&password1=<password1:sha1-hash>&password2=<password2:sha1-hash>
+	POST /auth/register
+	{
+		"name": "<name:string>",
+		"email": "<email:string>",
+		"password1": "<password1:sha1-hash>",
+		"password2": "<password2:sha1-hash>"
+	}
 
-**Antwort**:
+**Response**:
 
 	HTTP 1.1 200 OK
 	{}
 
-##1.3 Daten ändern
+##1.3 Change user data
 
-###1.3.1 Allgemeine Nutzerdaten ändern
+###1.3.1 Change general user data
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: 
+**Request**: 
 
 	POST /user/change/general
-	name=<name:string>&email=<email:string>&language=<language:langcode>
+	{
+		"name": "<name:string>",
+		"email": "<email:string>",
+		"language": "<language:langcode>"
+	}
 
-**Antwort**:
+*Note: All parameters are optional, but there must be at least one of them specified.*
 
-_Bei Erfolg:_
+**Response**:
+
+_On success:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_Im Fehlerfall:_
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
@@ -173,23 +203,27 @@ _Im Fehlerfall:_
 		...
 	}
 
-### 1.3.2 Passwort ändern
+### 1.3.2 Change password (regularily)
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: 
+**Request**: 
 
 	POST /user/change/password
-	old=<password:sha1-hash>&password1=<password1:sha1-hash>&password2=<password2:sha1-hash>
+	{
+		"old": "<old_password:sha1-hash>",
+		"password1": "<new_password1:sha1-hash>",
+		"password2": "<new_password2:sha1-hash>"
+	}
 
-**Antwort**:
+**Response**:
 
-_Bei Erfolg:_
+_On success:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_Im Fehlerfall:_
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
@@ -197,76 +231,45 @@ _Im Fehlerfall:_
 		...
 	}
 
-###1.3.1 Sprache ändern (nur angemeldete Nutzer)
+##1.4 Check user data
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /user/change/language/<language:langcode>`
+**Request**: 
 
-**Antwort**:
-
-_Bei Erfolg:_
-
-	HTTP 1.1 200 OK
-	{}
-
-_Im Fehlerfall:_
-
-	HTTP 1.1 409 Conflict
+	POST /user/check/
 	{
-		"<nameOfField:string>": "<errorMessage:string>",
-		...
+		"<key:string>": "<value:string>"
 	}
 
-##1.4 Daten prüfen
+Available types of data (keys) you can check:
 
-###1.4.1 Benutzername auf Verfügbarkeit prüfen
++ `email`: Checks whether the specified value (email adress) is not already in use.
++ `name`: Checks whether the specified value (user name) is not taken yet.
 
-**Status**: Spezifiziert
+**Response**:
 
-**Anfrage**: `GET /user/check/name/<name:string>`
-
-**Antwort**:
-
-_Wenn verfügbar:_
+_When data is valid / ok:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_Wenn vergeben:_
+_When data is invalid / not ok:_
 
 	HTTP 1.1 409 Conflict
 	{}
 
-###1.4.2 E-Mail-Adresse auf Existenz prüfen
+#2 Language
 
-**Status**: Spezifiziert
+##2.1 Request language file with phrases for translatrion
 
-**Anfrage**: `GET /user/check/email/<email:string>`
+**Status**: Specified
 
-**Antwort**:
+**Request**: `GET /language/<language:langcode>`
 
-_Wenn nicht existent:_
+**Response**:
 
-	HTTP 1.1 200 OK
-	{}
-
-_Wenn existent:_
-
-	HTTP 1.1 409 Conflict
-	{}
-
-#2 Sprache
-
-##2.1 Sprachdatei abrufen
-
-**Status**: Spezifiziert
-
-**Anfrage**: `GET /language/<language:langcode>`
-
-**Antwort**:
-
-_Wenn existent:_
+_On success:_
 
 	HTTP 1.1 200 OK
 	{
@@ -277,18 +280,18 @@ _Wenn existent:_
 		}
 	}
 
-_Wenn nicht existent:_
+_On failure/error:_
 
 	HTTP 1.1 404 Not Found
 	{}
 
-#3 Grundkarten abrufen
+#3 Request list of active basemaps
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /basemaps`
+**Request**: `GET /basemaps`
 
-**Antwort**:
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
@@ -299,26 +302,42 @@ _Wenn nicht existent:_
 	}
 
 
-#4 Geodatensätze und Kommentare
+#4 Geo data sets and comments
 
-##4.1 Hinzufügen von Geodatensätzen bzw. Kommentaren
+##4.1 Adding geodata and comments
 
-###4.1.1 Daten speichern
+###4.1.1 Save data
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**:
+**Request**:
 
-	POST /geodata/add/^
-	url=<url:string>&text=<text:string>&geometry=<geometry:wkt>&start=<startTime:datetime>&end=<endTime:datetime>&rating=<rating:int>&uname=<nameAnonymerNutzer:string>&title=<title:string>
+	POST /geodata/add/
+	{
+		"url": "<url:string>",
+		"text": "<text:string>",
+		"geometry": "<geometry:wkt>",
+		"start": "<startTime:datetime>",
+		"end": "<endTime:datetime>",
+		"rating": <rating:int>,
+		"title": "<title:string>"
+	}
 
-**Antwort**:
+Optional parameters:
 
-_Wenn erfolgreich:_
++ geometry
++ start
++ end
++ rating
++ title (only optional when url is already existant, see chapter 4.1.2)
 
-siehe Kapitel Rückgabe in Kapitel 4.3 Auflistung der Kommentare zu Geodatensätze.
+**Response**:
 
-_Wenn fehlerhaft:_
+_On success:_
+
+See the response in chapter 4.3.
+
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
@@ -326,18 +345,20 @@ _Wenn fehlerhaft:_
 		...
 	}
 
-###4.1.2 Metadaten lesen (Gültigkeit der URL prüfen)
+###4.1.2 Rad metadata (check validity of URL)
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: 
+**Request**: 
 
 	POST /geodata/metadata/
-	url=<url:string>
+	{
+		"url": "<url:string>"
+	}
 
-**Antwort**:
+**Response**:
 
-*Hinweis: Wenn isNew=true ist, muss noch ein Titel vom Nutzer gewählt werden, Vorschlag kommt aus geodata.metadata.title.*
+*Node: In case `isNew` is set to `true` the user has to specify a title for the data set. There will be a suggestion provided in the entry `geodata.metadata.title`. In the other case the user can't specify a custom title.
 
 	HTTP 1.1 200 OK
 	{
@@ -366,20 +387,51 @@ _Wenn fehlerhaft:_
 		}
 	}
 
-##4.2 Auflistung der Geodatensätze (mit Suche/Filter)
+##4.2 List of geo data sets (with search/filter options)
 
-###4.2.1 ... mit Raumbezug
+###4.2.1 ... with spatial reference
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: 
+**Request by bounding box**: 
 
 	POST /geodata/list/
-	q=<keywords:string>&bbox=<bbox:wkt>&location=<location:wkt>&radius=<radiusInKm:int>&start=<start:datetime>&end=<end:datetime>&minrating=<rating:int>
+	{
+		"q": "<keywords:string>",
+		"bbox": "<bbox:wkt>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
 
-*Hinweis: bbox oder location/radius kann nur exklusiv genutzt werden.*
+**Request by location and radius**: 
 
-**Antwort**:
+	POST /geodata/list/
+	{
+		"q": "<keywords:string>",
+		"location": "<location:wkt>",
+		"radius": "<radiusInKm:int>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
+
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching. `metadata` is only relevant when `q` is set.*
+
+*Note: bbox and location/radius can't be used together.*
+
+Optional parameters:
+
++ q
++ radius (default: 10)
++ start
++ end
++ minrating
++ metadata (default: false)
+
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
@@ -409,14 +461,30 @@ _Wenn fehlerhaft:_
 
 ###4.2.2 ... ohne Raumbezug
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: 
+**Request**: 
 
 	POST /geodata/list/junk
-	q=<keywords:string>&start=<start:datetime>&end=<end:datetime>&minrating=<rating:int>
+	{
+		"q": "<keywords:string>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
 
-**Antwort**:
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching. `metadata` is only relevant when `q` is set.*
+
+Optional parameters:
+
++ q
++ start
++ end
++ minrating
++ metadata (default: false)
+
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
@@ -444,44 +512,85 @@ _Wenn fehlerhaft:_
 		}, ...]
 	}
 
-###4.2.3 Auto-Complete der Suchbegriffe
+###4.2.3 Auto-complete for the search keywords
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /geodata/keywords/<keyword:string>`
+**Request**: 
 
-**Antwort**:
+	POST /geodata/keywords
+	{
+		"q": "<keyword:string>",
+		"metadata": <searchInMetadata:boolean>
+	}
+
+*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is aditionally used for searching.*
+
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
 		"keywords": ["<keyword1:string>", "<keyword2:string>", ...]
 	}
 
-###4.2.4 Permalinks
+###4.2.4 Permanent links for search results
 
-####4.2.4.1 Permalink speichern
+####4.2.4.1 Save permalink
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**:
+**Request by bounding box**: 
 
 	POST /geodata/search/save
-	q=<keywords:string>&bbox=<bbox:wkt>&location=<location:wkt>&radius=<radiusinKm:int>&start=<start:datetime>&end=<end:datetime>&minrating=<rating:int>
+	{
+		"q": "<keywords:string>",
+		"bbox": "<bbox:wkt>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
 
-**Antwort**:
+**Request by location and radius**: 
+
+	POST /geodata/search/save
+	{
+		"q": "<keywords:string>",
+		"location": "<location:wkt>",
+		"radius": "<radiusInKm:int>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
+
+*Note: bbox and location/radius can't be used together.*
+
+Optional parameters:
+
++ q
++ radius (default: 10)
++ start
++ end
++ minrating
++ metadata (default: false)
+
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
 		"permalink": "<permalink>"
 	}
 
-####4.2.4.2 Permalink abrufen
+####4.2.4.2 Load permalink
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /geodata/search/load/<id:sha1-hash>`
+**Request**: `GET /geodata/search/load/<id:sha1-hash>`
 
-**Antwort**:
+**Response**:
+
+*Note: Either bbox or location/radius will be included in the reponse, but never both together.*
 
 	HTTP 1.1 200 OK
 	{
@@ -492,7 +601,8 @@ _Wenn fehlerhaft:_
 			"radius": "<radiusinKm:int>",
 			"start": "<start:datetime>",
 			"end": "<end:datetime>",
-			"minrating": "<rating:int>"
+			"minrating": "<rating:int>",
+			"metadata": <searchInMetadata:boolean>
 		},
 		"geodata": {[
 			"id": <id:int>,
@@ -542,13 +652,13 @@ _Wenn fehlerhaft:_
 
 ##4.3 Auflistung der Kommentare zu Geodatensätze
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /geodata/<idGeoData:int>/comments/`
+**Request**: `GET /geodata/<idGeoData:int>/comments/`
 
-**Antwort**:
+**Response**:
 
-_Wenn vorhanden:_
+_When available:_
 
 	HTTP 1.1 200 OK
 	{
@@ -594,32 +704,18 @@ _Wenn vorhanden:_
 	}
 
 
-_Wenn nicht vorhanden:_
+_On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{}
 
-#5 Benutzerhilfe
+#5 User guide
 
-**Status**: Spezifiziert
+**Status**: Specified
 
-**Anfrage**: `GET /doc/help`
+**Request**: `GET /doc/help`
 
-**Antwort**:
-
-	HTTP 1.1 200 OK
-	{
-		"title": "<title:string>",
-		"content": "<content:html>"
-	}
-
-#6 Informationsseite
-
-**Status**: Spezifiziert
-
-**Anfrage**: `GET /doc/about`
-
-**Antwort**:
+**Response**:
 
 	HTTP 1.1 200 OK
 	{
@@ -627,6 +723,20 @@ _Wenn nicht vorhanden:_
 		"content": "<content:html>"
 	}
 
-#7 Externer API-Zugriff
+#6 Info page / Imprint
+
+**Status**: Specified
+
+**Request**: `GET /doc/about`
+
+**Response**:
+
+	HTTP 1.1 200 OK
+	{
+		"title": "<title:string>",
+		"content": "<content:html>"
+	}
+
+#7 Access to the external API
 
 See [[External API|External-API]] for more information.
