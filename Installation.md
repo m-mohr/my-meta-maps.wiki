@@ -19,3 +19,4 @@ Note: We assume that you execute all the cmd line commands with the root directo
 6. Open `app/config/app.php` and change the settings (url, timezone, key, locale) according to your project environment.
 7. Depending on your server OS you might need to set the `app/storage` permissions recursively to readable, writable and executable. On Linux you can execute `chmod -R 0777 app/storage` (cmd line). Windows usually doesn't need any permissions to be set.
 8. Run `php artisan migrate` (cmd line) to create the needed database tables.
+9. You are done! Visit your web server and My Meta Maps should be shown in your browser.
