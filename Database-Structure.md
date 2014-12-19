@@ -121,14 +121,18 @@ Stores the settings for the saved searches and generates a permalink which allow
 + **id** `varchar primary key`  
 Alphanumeric hash to identify the searches. This id is used for the permalinks.
 + **keywords** `varchar`  
++ **metadata** `boolean`  
+If set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geo data sets are additionally used for searching. This field is only relevant when the keywords field is not empty.
 + **rating** `nullable integer`  
 Rating from 1 to 5. NULL if no rating is set. 0 is not allowed.
 + **start** `nullable timestamp`  
 + **end** `nullable timestamp`  
++ **location** `nullable point:4326`  
+Holds the central position for the radius based search. This can not used together with the bbox field.
++ **radius** `nullable integer`  
+Holds the radius for the search in km. This field is only relevant when a location is set.
 + **bbox** `nullable polygon:4326`  
-+ **TODO: location** `nullable point:4326`  
-+ **TODO: radius** `nullable integer`  
-+ **TODO: metadata** `boolean`  
+Holds the bounding box for restricting the search. This can not used together with the location field.
 
 ## mmm_session
 
