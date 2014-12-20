@@ -6,7 +6,7 @@ Version 1.1.1
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 19.12.2014 18:00 - 1.1.0 - Changed POST requests to JSON format, changed user management requests and responses, added metadata search filter, added data types, bugfixes
-3. 20.12.2014 23:00 - 1.1.1 - Authentification changed to avoid session keys in URLs, moved /auth/ to /user/.
+3. 20.12.2014 23:00 - 1.1.1 - Authentification changed to avoid session keys in URLs, moved /auth/ to /user/, changed password reset.
 
 **General definitions**
 
@@ -18,9 +18,9 @@ Version 1.1.1
 + `boolean` = Values: `true` or `false`
 + `int` = Integer value, e.g. `123`
 + `langcode` = Language code based on ISO 639-1 norm, e.g. `de`, `en` or `nl`
-+ `sha1-hash` = 32 characters containing only letters and numbers, which is actually a hash encoded by SHA1 hashing algorithms.
++ `hash` = 32 characters containing only letters and numbers, which is actually a hash encoded by a hashing algorithms (hasing algorithm: TBD).
 + `wkt` = Well Known Text - Geo data type, e.g. `POINT(0 180)`
-+ `datetime` = Date and time, format has to be declared later
++ `datetime` = Date and time (format: TBD)
 + `html` = HTML source code
 
 **Base URL**
@@ -45,7 +45,7 @@ Available authentification methods are:
     {
         "credentials": {
             "identifier": "<identifier:string>",
-            "password": "<password:sha1-hash>"
+            "password": "<password:hash>"
         }
     }
     
@@ -68,7 +68,7 @@ Available authentification methods are:
 	POST /user/login/session
 	{
 		"credentials": {
-			"session": "<session-key:sha1-hash>"
+			"session": "<session-key:hash>"
 		}
 	}
 
@@ -87,7 +87,7 @@ _On success:_
 			"language": "<language:langcode>"
 		},
 		"session": {
-			"session": "<session:sha1-hash>",
+			"session": "<session:hash>",
 			"lastActivity": "<timestamp:int>"
 		}
 	}
@@ -106,7 +106,7 @@ _On failure/error:_
 	POST /user/logout
 	{
 		"credentials": {
-			"session": "<session-key:sha1-hash>"
+			"session": "<session-key:hash>"
 		}
 	}
 
@@ -144,11 +144,19 @@ _On failure/error:_
 		"email": "<errorMessage:string>"
 	}
 
-####1.3.2 Authenticate user with temporary access token to reset the password
+####1.3.2 Reset the password user using the temporary access token
 
 **Status**: Specified
 
-**Request**: `GET /user/remind/verify/<token:string>`
+**Request**:
+
+	POST /user/remind/reset/
+	{
+		"email": "<email:string>",
+		"token": "<emailed_token:hash>",
+		"password": "<password1:hash>",
+		"password_confirmation": "<password2:hash>",
+	}
 
 **Response**:
 
@@ -161,7 +169,8 @@ _On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
-		"error": "<errorMessage:string>"
+		"<nameOfField:string>": "<errorMessage:string>",
+		...
 	}
 
 ##1.4 Registration
@@ -174,8 +183,8 @@ _On failure/error:_
 	{
 		"name": "<name:string>",
 		"email": "<email:string>",
-		"password1": "<password1:sha1-hash>",
-		"password2": "<password2:sha1-hash>"
+		"password": "<password1:hash>",
+		"password_confirmation": "<password2:hash>"
 	}
 
 **Response**:
@@ -223,9 +232,9 @@ _On failure/error:_
 
 	POST /user/change/password
 	{
-		"old": "<old_password:sha1-hash>",
-		"password1": "<new_password1:sha1-hash>",
-		"password2": "<new_password2:sha1-hash>"
+		"old": "<old_password:hash>",
+		"password": "<new_password1:hash>",
+		"password_confirmation": "<new_password2:hash>"
 	}
 
 *Note: old password is not needed when the user has no password set (due to oauth authentification).*
@@ -600,7 +609,7 @@ Optional parameters:
 
 **Status**: Specified
 
-**Request**: `GET /geodata/search/load/<id:sha1-hash>`
+**Request**: `GET /geodata/search/load/<id:hash>`
 
 **Response**:
 
