@@ -6,6 +6,7 @@ Version 1.1.0
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 19.12.2014 18:00 - 1.1.0 - Changed POST requests to JSON format, changed user management requests and responses, added metadata search filter, added data types, bugfixes
+3. 20.12.2014 23:00 - 1.1.1 - Authentification changed to avoid session keys in URLs, moved /auth/ to /user/.
 
 **General definitions**
 
@@ -13,14 +14,14 @@ Version 1.1.0
 + No result = An empty array will be returned.
 
 **Data types**
-+ `string` = Beliebige Zeichenkette
-+ `boolean` = Wahrheitswert, `true` oder `false`
-+ `int` = Ganzzahliger Wert, z.B. `123`
-+ `langcode` = Sprachkürzel nach ISO 639-1 Norm, bspw. `de`, `en` oder `nl`
-+ `sha1-hash` = 32 Zeichen lange Zeichenkette aus Buchstaben und Ziffern, gehasht mit der SHA1-Funktion.
-+ `wkt` = Well Known Text - Geo data type, z.B. `POINT(0 180)`
-+ `datetime` = Datum/Zeit, in einem noch zu spezifizierenden Format
-+ `html` = HTML-Code
++ `string` = any kind of text
++ `boolean` = Values: `true` or `false`
++ `int` = Integer value, e.g. `123`
++ `langcode` = Language code based on ISO 639-1 norm, e.g. `de`, `en` or `nl`
++ `sha1-hash` = 32 characters containing only letters and numbers, which is actually a hash encoded by SHA1 hashing algorithms.
++ `wkt` = Well Known Text - Geo data type, e.g. `POINT(0 180)`
++ `datetime` = Date and time, format has to be declared later
++ `html` = HTML source code
 
 **Base URL**
 
@@ -40,7 +41,7 @@ Available authentification methods are:
 
 **Request for mmm method**: 
 
-    POST auth/login/mmm
+    POST /user/login/mmm
     {
         "credentials": {
             "identifier": "<identifier:string>",
@@ -52,7 +53,7 @@ Available authentification methods are:
 
 **Request for oauth method (unspecified as of yet)**: 
 
-    POST auth/login/oauth
+    POST /user/login/oauth
     {
         "credentials": {
             "provider": "<provider:string>",
@@ -64,12 +65,14 @@ Available authentification methods are:
 
 **Request for session method**: 
 
-    POST auth/login/session
-    {
-        "credentials": {
-            "session": "<session-key:sha1-hash>"
-        }
-    }
+	POST /user/login/session
+	{
+		"credentials": {
+			"session": "<session-key:sha1-hash>"
+		}
+	}
+
+*Note: Sending the session hash is mandatory only when the client doesn't accept cookies.*
 
 **Response for all methods**:
 
@@ -84,7 +87,7 @@ _On success:_
 			"language": "<language:langcode>"
 		},
 		"session": {
-			"session": "<session:string>",
+			"session": "<session:sha1-hash>",
 			"lastActivity": "<timestamp:int>"
 		}
 	}
@@ -98,7 +101,16 @@ _On failure/error:_
 
 **Status**: Specified
 
-**Request**: `GET /auth/logout/<session:string>`
+**Request**: 
+
+	POST /user/logout
+	{
+		"credentials": {
+			"session": "<session-key:sha1-hash>"
+		}
+	}
+
+*Note: Sending the session hash is mandatory only when the client doesn't accept cookies.*
 
 **Response**:
 
@@ -113,7 +125,7 @@ _On failure/error:_
 
 **Request**: 
 
-	POST /auth/remind/request/
+	POST /user/remind/request/
 	{
 		"email": "<email:string>"
 	}
@@ -136,7 +148,7 @@ _On failure/error:_
 
 **Status**: Specified
 
-**Request**: `GET /auth/remind/verify/<token:string>`
+**Request**: `GET /user/remind/verify/<token:string>`
 
 **Response**:
 
@@ -158,7 +170,7 @@ _On failure/error:_
 
 **Request**:
 
-	POST /auth/register
+	POST /user/register
 	{
 		"name": "<name:string>",
 		"email": "<email:string>",
@@ -215,6 +227,8 @@ _On failure/error:_
 		"password1": "<new_password1:sha1-hash>",
 		"password2": "<new_password2:sha1-hash>"
 	}
+
+*Note: old password is not needed when the user has no password set (due to oauth authentification).*
 
 **Response**:
 
