@@ -41,25 +41,26 @@ Available authentification methods are:
 
 **Request for mmm method**: 
 
-    POST /user/login/mmm
-    {
-        "credentials": {
-            "identifier": "<identifier:string>",
-            "password": "<password:hash>"
-        }
-    }
+	POST /user/login/mmm
+	{
+		"credentials": {
+			"identifier": "<identifier:string>",
+			"password": "<password:hash>",
+			"remember": <rememberMe:boolean>
+		}
+	}
     
 *Note: the identifier can be either the user name or the email adress.*
 
 **Request for oauth method (unspecified as of yet)**: 
 
-    POST /user/login/oauth
-    {
-        "credentials": {
-            "provider": "<provider:string>",
-            "key": "<key:string>"
-        }
-    }
+	POST /user/login/oauth
+	{
+		"credentials": {
+			"provider": "<provider:string>",
+			"key": "<key:string>"
+		}
+	}
 
 *Note: The provider must be one of the providers listed above.*
 
