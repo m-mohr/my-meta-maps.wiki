@@ -188,8 +188,18 @@ _On failure/error:_
 
 **Response**:
 
+_On success:_
+
 	HTTP 1.1 200 OK
 	{}
+
+_On failure/error:_
+
+	HTTP 1.1 409 Conflict
+	{
+		"<nameOfField:string>": "<errorMessage:string>",
+		...
+	}
 
 ##1.3 Change user data
 
