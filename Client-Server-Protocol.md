@@ -5,8 +5,7 @@ Version 1.1.1
 **History of changes**
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
-2. 19.12.2014 18:00 - 1.1.0 - Changed POST requests to JSON format, changed user management requests and responses, added metadata search filter, added data types, bugfixes
-3. 20.12.2014 23:00 - 1.1.1 - Authentification changed to avoid session keys in URLs, moved /auth/ to /user/, changed password reset.
+2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
 
 **General definitions**
 
@@ -741,10 +740,8 @@ _On failure/error:_
 **Response**:
 
 	HTTP 1.1 200 OK
-	{
-		"title": "<title:string>",
-		"content": "<content:html>"
-	}
+	Content-Type: text/html; charset=utf-8
+	<content:html>
 
 #6 Info page / Imprint
 
@@ -755,10 +752,8 @@ _On failure/error:_
 **Response**:
 
 	HTTP 1.1 200 OK
-	{
-		"title": "<title:string>",
-		"content": "<content:html>"
-	}
+	Content-Type: text/html; charset=utf-8
+	<content:html>
 
 #7 Access to the external API
 
