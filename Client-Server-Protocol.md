@@ -45,7 +45,7 @@ Available authentification methods are:
 	{
 		"credentials": {
 			"identifier": "<identifier:string>",
-			"password": "<password:hash>",
+			"password": "<password:string>",
 			"remember": <rememberMe:boolean>
 		}
 	}
@@ -155,8 +155,8 @@ _On failure/error:_
 	{
 		"email": "<email:string>",
 		"token": "<emailed_token:hash>",
-		"password": "<password1:hash>",
-		"password_confirmation": "<password2:hash>",
+		"password": "<password1:string>",
+		"password_confirmation": "<password2:string>",
 	}
 
 **Response**:
@@ -184,8 +184,8 @@ _On failure/error:_
 	{
 		"name": "<name:string>",
 		"email": "<email:string>",
-		"password": "<password1:hash>",
-		"password_confirmation": "<password2:hash>"
+		"password": "<password1:string>",
+		"password_confirmation": "<password2:string>"
 	}
 
 **Response**:
@@ -243,9 +243,9 @@ _On failure/error:_
 
 	POST /user/change/password
 	{
-		"old": "<old_password:hash>",
-		"password": "<new_password1:hash>",
-		"password_confirmation": "<new_password2:hash>"
+		"old": "<old_password:string>",
+		"password": "<new_password1:string>",
+		"password_confirmation": "<new_password2:string>"
 	}
 
 *Note: old password is not needed when the user has no password set (due to oauth authentification).*
