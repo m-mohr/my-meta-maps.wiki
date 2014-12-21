@@ -11,6 +11,7 @@ Version 1.1.0
 
 + `<name:datatype>` = Placeholder with the name `name` and the data type `datatype` (see below).
 + No result = An empty array will be returned.
++ All requests sending JSON data to the server must send the following header: `Content-Type: application/json`
 
 **Data types**
 + `string` = any kind of text
