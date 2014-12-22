@@ -229,12 +229,12 @@ _If not logged in:_
 
 	POST /user/change/password
 	{
-		"old": "<old_password:string>",
+		"old_password": "<old_password:string>",
 		"password": "<new_password1:string>",
 		"password_confirmation": "<new_password2:string>"
 	}
 
-*Note: old password is not needed when the user has no password set (due to oauth authentification).*
+*Note: old_password is not needed when the user has no password set (due to oauth authentification).*
 
 **Response**:
 
