@@ -67,6 +67,7 @@ Stores the *unique* URL to the geo data set.
 + **publisher** `text`  
 + **author** `text`  
 + **copyright** `text`  
++ **license** `text`  
 + **creation** `nullable timestamp`  
 + **modified** `nullable timestamp`  
 + **language** `nullable varchar`  
