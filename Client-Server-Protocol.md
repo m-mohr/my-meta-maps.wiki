@@ -399,7 +399,9 @@ _On failure/error:_
 
 **Response**:
 
-*Node: In case `isNew` is set to `true` the user has to specify a title for the data set. There will be a suggestion provided in the entry `geodata.metadata.title`. In the other case the user can't specify a custom title.
+_On success:_
+
+*Note: In case `isNew` is set to `true` the user has to specify a title for the data set. There will be a suggestion provided in the entry `geodata.metadata.title`. In the other case the user can't specify a custom title.
 
 	HTTP 1.1 200 OK
 	{
@@ -427,6 +429,13 @@ _On failure/error:_
 				"bbox": "<bbox:wkt>"
 			}, ...]
 		}
+	}
+
+_On failure/error:_
+
+	HTTP 1.1 409 Conflict
+	{
+		"url": "<errorMessage:string>"
 	}
 
 ##4.2 List of geo data sets (with search/filter options)
