@@ -216,6 +216,11 @@ _On failure/error:_
 		...
 	}
 
+_If not logged in:_
+
+	HTTP 1.1 403 Forbidden
+	{}
+
 ### 1.5.2 Change password (regularily)
 
 **Status**: Specified
@@ -245,6 +250,11 @@ _On failure/error:_
 		"<nameOfField:string>": "<errorMessage:string>",
 		...
 	}
+
+_If not logged in:_
+
+	HTTP 1.1 403 Forbidden
+	{}
 
 ##1.6 Check user data
 
