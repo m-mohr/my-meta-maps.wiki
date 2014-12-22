@@ -37,7 +37,6 @@ Available authentification methods are:
 
 + `mmm` - My Meta Maps Account
 + `oauth` - Provider: facebook, github, twitter, google
-+ `session` - Session hash
 
 **Request for mmm method**: 
 
@@ -63,17 +62,6 @@ Available authentification methods are:
 	}
 
 *Note: The provider must be one of the providers listed above.*
-
-**Request for session method**: 
-
-	POST /user/login/session
-	{
-		"credentials": {
-			"session": "<session-key:hash>"
-		}
-	}
-
-*Note: Sending the session hash is mandatory only when the client doesn't accept cookies.*
 
 **Response for all methods**:
 
@@ -102,14 +90,7 @@ _On failure/error:_
 
 **Status**: Specified
 
-**Request**: 
-
-	POST /user/logout
-	{
-		"credentials": {
-			"session": "<session-key:hash>"
-		}
-	}
+**Request**: `GET /user/logout`
 
 *Note: Sending the session hash is mandatory only when the client doesn't accept cookies.*
 
@@ -203,9 +184,9 @@ _On failure/error:_
 		...
 	}
 
-##1.3 Change user data
+##1.5 Change user data
 
-###1.3.1 Change general user data
+###1.5.1 Change general user data
 
 **Status**: Specified
 
@@ -235,7 +216,7 @@ _On failure/error:_
 		...
 	}
 
-### 1.3.2 Change password (regularily)
+### 1.5.2 Change password (regularily)
 
 **Status**: Specified
 
@@ -265,7 +246,7 @@ _On failure/error:_
 		...
 	}
 
-##1.4 Check user data
+##1.6 Check user data
 
 **Status**: Specified
 
@@ -292,6 +273,22 @@ _When data is invalid / not ok:_
 
 	HTTP 1.1 409 Conflict
 	{}
+
+##1.7 Send keep-alive request for the session
+
+**Status**: Specified
+
+**Request**: `GET /user/keepalive`
+
+**Response**:
+
+	HTTP 1.1 200 OK
+	{
+		"session": {
+			"session": "<session:hash>",
+			"lastActivity": "<timestamp:int>"
+		}
+	}
 
 #2 Language
 
