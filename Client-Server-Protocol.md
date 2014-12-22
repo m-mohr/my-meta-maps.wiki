@@ -480,7 +480,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-			"datatype": "<datatype:string>",
+				"datatype": "<datatype:string>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"subject": "<subject:string>",
@@ -649,7 +649,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-			"datatype": "<datatype:string>",
+				"datatype": "<datatype:string>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"subject": "<subject:string>",
@@ -671,7 +671,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-			"datatype": "<datatype:string>",
+				"datatype": "<datatype:string>",
 				"title": "<title:string>",
 				"bbox": "",
 				"subject": "<subject:string>",
