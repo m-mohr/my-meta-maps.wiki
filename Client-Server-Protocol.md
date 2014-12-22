@@ -418,7 +418,8 @@ _On failure/error:_
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -490,7 +491,8 @@ Optional parameters:
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -543,7 +545,8 @@ Optional parameters:
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -659,7 +662,8 @@ Optional parameters:
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -681,7 +685,8 @@ Optional parameters:
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -717,7 +722,8 @@ _When available:_
 				"author": "<author:string>",
 				"publisher": "<publisher:string>"
 				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>"
+				"abstract": "<abstract:string>",
+				"license": "<license:string>"
 			},
 			"layer": [{
 				"id": "<id:string>",
