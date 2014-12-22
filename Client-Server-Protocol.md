@@ -386,7 +386,7 @@ _On failure/error:_
 		...
 	}
 
-###4.1.2 Rad metadata (check validity of URL)
+###4.1.2 Read metadata (check validity of URL)
 
 **Status**: Specified
 
