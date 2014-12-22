@@ -153,7 +153,8 @@ Stores the information of the registered users.
 Holds the numeric id. Should not be assigned manually.
 + **name** `varchar`  
 *Unique* public name of the registered user.
-+ **password** `varchar`  
++ **password** `nullable varchar`  
+Password is NULL for users registered with OAuth. The content of this field is encrypted using bcrypt.
 + **email** `varchar`  
 *Unique* email address of the registered user.
 + **language** `nullable varchar`  
