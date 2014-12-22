@@ -63,7 +63,7 @@ Holds the numeric id. Should not be assigned manually.
 Stores the *unique* URL to the geo data set. 
 + **title** `text`  
 + **abstract** `text`  
-+ **subject** `text`  
++ **keywords** `text`  
 + **publisher** `text`  
 + **author** `text`  
 + **copyright** `text`  
