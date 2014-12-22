@@ -31,7 +31,7 @@ Base URL of the API is `http://<domain>/api/internal/`
 
 ##1.1 Authentification / Log in
 
-**Status**: Partially specified (oauth method missing)
+**Status**: Partially specified / partially implemented (oauth method missing)
 
 Available authentification methods are:
 
@@ -88,7 +88,7 @@ _On failure/error:_
 
 ###1.2 Log out
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: `GET /user/logout`
 
@@ -157,7 +157,7 @@ _On failure/error:_
 
 ##1.4 Registration
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**:
 
@@ -188,7 +188,7 @@ _On failure/error:_
 
 ###1.5.1 Change general user data
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -223,7 +223,7 @@ _If not logged in:_
 
 ### 1.5.2 Change password (regularily)
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -258,7 +258,7 @@ _If not logged in:_
 
 ##1.6 Check user data
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -286,7 +286,7 @@ _When data is invalid / not ok:_
 
 ##1.7 Send keep-alive request for the session
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: `GET /user/keepalive`
 
@@ -304,7 +304,7 @@ _When data is invalid / not ok:_
 
 ##2.1 Request language file with phrases for translatrion
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: `GET /language/<language:langcode>`
 
@@ -328,7 +328,7 @@ _On failure/error:_
 
 #3 Request list of active basemaps
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: `GET /basemaps`
 
@@ -750,23 +750,16 @@ _On failure/error:_
 	HTTP 1.1 409 Conflict
 	{}
 
-#5 User guide
+#5 Templates and pages (e.g. user guide and imprint)
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
-**Request**: `GET /doc/help`
+**Request**: `GET /doc/<page:string>`
 
-**Response**:
-
-	HTTP 1.1 200 OK
-	Content-Type: text/html; charset=utf-8
-	<content:html>
-
-#6 Info page / Imprint
-
-**Status**: Specified
-
-**Request**: `GET /doc/about`
+Page can be one of the following:
++ `about` Info page with imprint and other project information.
++ `help` User guide
++ ... and all `.blade.php`-files available in the `app/views/pages` folder.
 
 **Response**:
 
@@ -774,6 +767,6 @@ _On failure/error:_
 	Content-Type: text/html; charset=utf-8
 	<content:html>
 
-#7 Access to the external API
+#6 Access to the external API
 
 See [[External API|External-API]] for more information.
