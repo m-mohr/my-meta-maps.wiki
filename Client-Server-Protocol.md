@@ -6,7 +6,7 @@ Version 1.1.1
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
-3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a datatype for the metadata URLs
+3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
 
 **General definitions**
 
@@ -359,6 +359,7 @@ _On failure/error:_
 	{
 		"url": "<url:string>",
 		"datatype": "<datatype:service>",
+		"layer": "<layerName:string>",
 		"text": "<text:string>",
 		"geometry": "<geometry:wkt>",
 		"start": "<startTime:datetime>",
@@ -373,8 +374,9 @@ Optional parameters:
 + start
 + end
 + rating
-+ title (only optional when url is already existant, see chapter 4.1.2)
-+ datatype (only optional when url is already existant, see chapter 4.1.2)
++ layer
++ title (only optional when URL is already existant, see chapter 4.1.2)
++ datatype (only optional when URL is already existant, see chapter 4.1.2)
 
 **Response**:
 
