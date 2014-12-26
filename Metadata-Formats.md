@@ -1,3 +1,5 @@
+All services are implemented without transactional or other extensions, like WFS-T or WCPS.
+
 ## OGC WMS
 
 + **Status**: Implemented
@@ -91,7 +93,7 @@ Implementation reads only single queries and their repective responses for indiv
 ## OWS Context
 
 + **Status**: ToDo
-+ **Code**: `ows-context`
++ **Code**: `owc`
 + **Supported versions**: -
 + **Supported data**: -
 + **Detection by URL**: -
