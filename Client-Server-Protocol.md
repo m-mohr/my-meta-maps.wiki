@@ -6,6 +6,7 @@ Version 1.1.0
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
+3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a datatype for the metadata URLs
 
 **General definitions**
 
@@ -22,6 +23,7 @@ Version 1.1.0
 + `wkt` = Well Known Text - Geo data type, e.g. `POINT(0 180)`
 + `datetime` = Date and time formatted according ISO 8601, e.g. `2014-02-17T15:19:21+01:00`.
 + `html` = HTML source code
++ `service` = Data type which specified the file format of the specified metadata URLs. This must be one of the [[supported metadata formats|Metadata-Formats]], e.g. `wms`, `mf2`, ...
 
 **Base URL**
 
@@ -356,6 +358,7 @@ _On failure/error:_
 	POST /geodata/add/
 	{
 		"url": "<url:string>",
+		"datatype": "<datatype:service>",
 		"text": "<text:string>",
 		"geometry": "<geometry:wkt>",
 		"start": "<startTime:datetime>",
@@ -371,6 +374,7 @@ Optional parameters:
 + end
 + rating
 + title (only optional when url is already existant, see chapter 4.1.2)
++ datatype (only optional when url is already existant, see chapter 4.1.2)
 
 **Response**:
 
@@ -410,7 +414,7 @@ _On success:_
 			"url": "<url:string>",
 			"isNew": <isNewUrl:boolean>,
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": ["<datatype1:service>", "<datatype2:service>", ...],
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -490,7 +494,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -544,7 +548,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -661,7 +665,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -684,7 +688,7 @@ Optional parameters:
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -721,7 +725,7 @@ _When available:_
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
-				"datatype": "<datatype:string>",
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
