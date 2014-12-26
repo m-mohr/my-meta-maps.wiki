@@ -18,9 +18,9 @@ Version 1.1.0
 + `boolean` = Values: `true` or `false`
 + `int` = Integer value, e.g. `123`
 + `langcode` = Language code based on ISO 639-1 norm, e.g. `de`, `en` or `nl`
-+ `hash` = 32 characters containing only letters and numbers, which is actually a hash encoded by a hashing algorithms (hasing algorithm: TBD).
++ `hash` = 32 characters containing only letters and numbers, which is actually a hash encoded by a hashing algorithm.
 + `wkt` = Well Known Text - Geo data type, e.g. `POINT(0 180)`
-+ `datetime` = Date and time (format: TBD)
++ `datetime` = Date and time formatted according ISO 8601, e.g. `2014-02-17T15:19:21+01:00`.
 + `html` = HTML source code
 
 **Base URL**
