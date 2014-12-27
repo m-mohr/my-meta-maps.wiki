@@ -42,7 +42,7 @@ The free text comment itself.
 Rating from 1 to 5. NULL if no rating is set. 0 is not allowed.
 + **start** `nullable timestamp`  
 + **end** `nullable timestamp`  
-+ **geo** `nullable geometry:4326`  
++ **geom** `nullable geometry:4326`  
 + **searchtext** `tsvector`  
 Holds the information for the full text search index. This is managed by PostgreSQL automatically and shouldn't be changed manually.
 
@@ -62,12 +62,11 @@ Holds the numeric id. Should not be assigned manually.
 + **url** `varchar`  
 Stores the *unique* URL to the geo data set. 
 + **title** `text`  
-+ **abstract** `text`  
-+ **keywords** `text`  
-+ **publisher** `text`  
-+ **author** `text`  
-+ **copyright** `text`  
-+ **license** `text`  
++ **abstract** `nullable text`  
++ **keywords** `nullable text`  
++ **author** `nullable text`  
++ **copyright** `nullable text`  
++ **license** `nullable text`  
 + **creation** `nullable timestamp`  
 + **modified** `nullable timestamp`  
 + **language** `nullable varchar`  
