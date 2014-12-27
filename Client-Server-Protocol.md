@@ -351,7 +351,7 @@ _On failure/error:_
 
 ###4.1.1 Save data
 
-**Status**: Specified
+**Status**: Specified / Partially implemented
 
 **Request**:
 
@@ -394,7 +394,7 @@ _On failure/error:_
 
 ###4.1.2 Read metadata (check validity of URL)
 
-**Status**: Specified
+**Status**: Specified / Partially implemented
 
 **Request**: 
 
