@@ -6,7 +6,6 @@ All services are implemented without transactional or other extensions, like WFS
 + **Code**: `wms`
 + **Supported versions**: 1.0 - 1.3
 + **Supported data**: Bounding Box, Title, Description, Keywords, Author, License, Layer (Name, Title, Bounding Box)
-+ **Detection by URL**: Supported by parsing the URL query parameter SERVICE
 + **Detection by Data**: Supported by regular expression matching for WMS_Capabilities or WMT_MS_Capabilities root node.
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: BBox can't be read from EX_GeographicBoundingBox, only LatLonBoundingBox and BoundingBox supported.
@@ -17,7 +16,6 @@ All services are implemented without transactional or other extensions, like WFS
 + **Code**: `wmts`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -28,7 +26,6 @@ All services are implemented without transactional or other extensions, like WFS
 + **Code**: `wfs`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -41,7 +38,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `csw`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: IMP
 + **Known Issues**: None
@@ -52,7 +48,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `wcs`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -63,7 +58,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `gml`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -74,7 +68,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `iso19119`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -85,7 +78,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `iso19115`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -96,7 +88,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `owc`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
@@ -107,7 +98,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `sos`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: PHP SOS Parser
 + **Known Issues**: None
@@ -118,7 +108,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `kml`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: GeoPHP
 + **Known Issues**: None
@@ -129,7 +118,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `rdf`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: EasyRDF
 + **Known Issues**: None
@@ -140,7 +128,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `mf2`
 + **Supported versions**: 2.0 (h-geo)
 + **Supported data**: h/p-geo, p-latitude, p-longitude (Bounding Box, one or more points are merged to the final BBox); rel=copyright (Copyright), rel=tag (Tags), rel=contents (Description), rel=license (License), rel=author (Author)
-+ **Detection by URL**: Unsupported
 + **Detection by Data**: Supported by preparsing the data
 + **Parser**: php-mf2
 + **Known Issues**: None
@@ -151,7 +138,6 @@ Implementation reads only single queries and their repective responses for indiv
 + **Code**: `dc`
 + **Supported versions**: -
 + **Supported data**: -
-+ **Detection by URL**: -
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
