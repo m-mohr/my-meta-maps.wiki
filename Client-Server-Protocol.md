@@ -510,7 +510,7 @@ Optional parameters:
 
 	HTTP 1.1 200 OK
 	{
-		"geodata": {[
+		"geodata": [{
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
@@ -532,7 +532,7 @@ Optional parameters:
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>"
 			}, ...]
-		], ...}
+		}, ...]
 	}
 
 ###4.2.2 ... with 'unknown' spatial reference
