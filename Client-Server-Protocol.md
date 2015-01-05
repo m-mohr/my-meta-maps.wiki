@@ -443,7 +443,7 @@ _On failure/error:_
 
 	HTTP 1.1 409 Conflict
 	{
-		"url": "<errorMessage:string>"
+		"<nameOfField:string>": "<errorMessage:string>"
 	}
 
 ###4.1.3 Read list of supported metadata formats
