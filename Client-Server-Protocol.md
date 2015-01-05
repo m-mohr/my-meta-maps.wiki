@@ -446,7 +446,7 @@ _On failure/error:_
 
 ##4.2 List of geo data sets (with search/filter options)
 
-###4.2.1 ... with spatial reference
+###4.2.1 ... with 'known' spatial reference
 
 **Status**: Specified
 
@@ -517,7 +517,9 @@ Optional parameters:
 		], ...}
 	}
 
-###4.2.2 ... ohne Raumbezug
+###4.2.2 ... with 'unknown' spatial reference
+
+*Note: 'unknown' means we can't parse, interpret, show, ... the spatial reference in our product at the moment.*
 
 **Status**: Specified
 
