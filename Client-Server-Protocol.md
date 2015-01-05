@@ -450,7 +450,7 @@ _On failure/error:_
 
 **Status**: Specified / Implemented
 
-**Request**: `GET /geodata/metadata/formats`
+**Request**: `GET /geodata/formats`
 
 **Response**:
 
