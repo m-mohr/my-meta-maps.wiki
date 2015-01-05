@@ -105,7 +105,7 @@ _On failure/error:_
 
 ###1.3.1 Request email with a link to reset the password
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -130,7 +130,7 @@ _On failure/error:_
 
 ####1.3.2 Reset the password user using the temporary access token
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**:
 
