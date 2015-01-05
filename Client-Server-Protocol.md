@@ -1,12 +1,13 @@
 #0 Preface
 
-Version 1.1.1
+Version 1.1.2
 
 **History of changes**
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
 3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
+4. 05.01.2015 20:00 - 1.1.2 - Datatype of URLs has to be specified. Removed automatic detection capabilities.
 
 **General definitions**
 
@@ -351,7 +352,7 @@ _On failure/error:_
 
 ###4.1.1 Save data
 
-**Status**: Specified / Partially implemented
+**Status**: Specified / Implemented
 
 **Request**:
 
@@ -394,13 +395,14 @@ _On failure/error:_
 
 ###4.1.2 Read metadata (check validity of URL)
 
-**Status**: Specified / Partially implemented
+**Status**: Specified / Implemented
 
 **Request**: 
 
 	POST /geodata/metadata/
 	{
-		"url": "<url:string>"
+		"url": "<url:string>",
+		"datatype": "<datatype:service>"
 	}
 
 **Response**:
@@ -416,7 +418,7 @@ _On success:_
 			"url": "<url:string>",
 			"isNew": <isNewUrl:boolean>,
 			"metadata": {
-				"datatype": ["<datatype1:service>", "<datatype2:service>", ...],
+				"datatype": "<datatype:service>",
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
@@ -442,6 +444,22 @@ _On failure/error:_
 	HTTP 1.1 409 Conflict
 	{
 		"url": "<errorMessage:string>"
+	}
+
+###4.1.3 Read list of supported metadata formats
+
+**Status**: Specified / Implemented
+
+**Request**: `GET /geodata/metadata/formats`
+
+**Response**:
+
+	HTTP 1.1 200 OK
+	{
+		"formats": [{
+			"code": "<datatype:service>",
+			"name": "<name:string>"
+		}, ...]
 	}
 
 ##4.2 List of geo data sets (with search/filter options)
