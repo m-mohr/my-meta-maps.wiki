@@ -8,6 +8,7 @@ Version 1.1.2
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
 3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
 4. 05.01.2015 20:00 - 1.1.2 - Datatype of URLs has to be specified. Removed automatic detection capabilities.
+5. 06.01.2015 15:00 - 1.2.0 - Removed junk request. Added filter operations for comments. Merged location/radius and bbox based filter.
 
 **General definitions**
 
@@ -305,7 +306,7 @@ _When data is invalid / not ok:_
 
 #2 Language
 
-##2.1 Request language file with phrases for translatrion
+##2.1 Request language file with phrases for translation
 
 **Status**: Specified / Implemented
 
@@ -464,28 +465,14 @@ _On failure/error:_
 
 ##4.2 List of geo data sets (with search/filter options)
 
-###4.2.1 ... with 'known' spatial reference
-
 **Status**: Specified
 
-**Request by bounding box**: 
+**Request**: 
 
 	POST /geodata/list/
 	{
 		"q": "<keywords:string>",
 		"bbox": "<bbox:wkt>",
-		"start": "<start:datetime>",
-		"end": "<end:datetime>",
-		"minrating": <rating:int>,
-		"metadata": <searchInMetadata:boolean>
-	}
-
-**Request by location and radius**: 
-
-	POST /geodata/list/
-	{
-		"q": "<keywords:string>",
-		"location": "<location:wkt>",
 		"radius": "<radiusInKm:int>",
 		"start": "<start:datetime>",
 		"end": "<end:datetime>",
@@ -495,12 +482,10 @@ _On failure/error:_
 
 *Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is additionally used for searching. `metadata` is only relevant when `q` is set.*
 
-*Note: bbox and location/radius can't be used together.*
-
 Optional parameters:
 
 + q
-+ radius (default: 10)
++ radius (defaults to BBox area)
 + start
 + end
 + minrating
@@ -535,63 +520,7 @@ Optional parameters:
 		}, ...]
 	}
 
-###4.2.2 ... with 'unknown' spatial reference
-
-*Note: 'unknown' means we can't parse, interpret, show, ... the spatial reference in our product at the moment.*
-
-**Status**: Specified
-
-**Request**: 
-
-	POST /geodata/list/junk
-	{
-		"q": "<keywords:string>",
-		"start": "<start:datetime>",
-		"end": "<end:datetime>",
-		"minrating": <rating:int>,
-		"metadata": <searchInMetadata:boolean>
-	}
-
-*Note: If metadata is set to false the keywords are only searched in the texts of the comments. Otherwise the metadata of the geodata is additionally used for searching. `metadata` is only relevant when `q` is set.*
-
-Optional parameters:
-
-+ q
-+ start
-+ end
-+ minrating
-+ metadata (default: false)
-
-**Response**:
-
-	HTTP 1.1 200 OK
-	{
-		"geodata_junk": [{
-			"id": <id:int>,
-			"url": "<url:string>",
-			"metadata": {
-				"datatype": "<datatype:service>",
-				"title": "<title:string>",
-				"bbox": "",
-				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
-				"language": "<language:langcode>",
-				"copyright": "<copyright:string>",
-				"author": "<author:string>",
-				"publisher": "<publisher:string>",
-				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>",
-				"license": "<license:string>"
-			},
-			"layer": [{
-				"id": "<id:string>",
-				"title": "<title:string>",
-				"bbox": ""
-			}, ...]
-		}, ...]
-	}
-
-###4.2.3 Auto-complete for the search keywords
+###4.3 Auto-complete for the search keywords
 
 **Status**: Specified
 
@@ -612,30 +541,18 @@ Optional parameters:
 		"keywords": ["<keyword1:string>", "<keyword2:string>", ...]
 	}
 
-###4.2.4 Permanent links for search results
+###4.4 Permanent links for search results
 
-####4.2.4.1 Save permalink
+####4.4.1 Save permalink
 
 **Status**: Specified
 
-**Request by bounding box**: 
+**Request**: 
 
 	POST /geodata/search/save
 	{
 		"q": "<keywords:string>",
 		"bbox": "<bbox:wkt>",
-		"start": "<start:datetime>",
-		"end": "<end:datetime>",
-		"minrating": <rating:int>,
-		"metadata": <searchInMetadata:boolean>
-	}
-
-**Request by location and radius**: 
-
-	POST /geodata/search/save
-	{
-		"q": "<keywords:string>",
-		"location": "<location:wkt>",
 		"radius": "<radiusInKm:int>",
 		"start": "<start:datetime>",
 		"end": "<end:datetime>",
@@ -643,12 +560,10 @@ Optional parameters:
 		"metadata": <searchInMetadata:boolean>
 	}
 
-*Note: bbox and location/radius can't be used together.*
-
 Optional parameters:
 
 + q
-+ radius (default: 10)
++ radius (defaults to BBox area)
 + start
 + end
 + minrating
@@ -661,7 +576,7 @@ Optional parameters:
 		"permalink": "<permalink>"
 	}
 
-####4.2.4.2 Load permalink
+####4.4.2 Load permalink
 
 **Status**: Specified
 
@@ -669,21 +584,18 @@ Optional parameters:
 
 **Response**:
 
-*Note: Either bbox or location/radius will be included in the reponse, but never both together.*
-
 	HTTP 1.1 200 OK
 	{
 		"permalink": {
 			"q": "<keywords:string>",
 			"bbox": "<bbox:wkt>",
-			"location": "<location:wkt>",
 			"radius": "<radiusinKm:int>",
 			"start": "<start:datetime>",
 			"end": "<end:datetime>",
 			"minrating": "<rating:int>",
 			"metadata": <searchInMetadata:boolean>
 		},
-		"geodata": {[
+		"geodata": [{
 			"id": <id:int>,
 			"url": "<url:string>",
 			"metadata": {
@@ -705,37 +617,34 @@ Optional parameters:
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>"
 			}, ...]
-		], ...},
-		"geodata_junk": {[
-			"id": <id:int>,
-			"url": "<url:string>",
-			"metadata": {
-				"datatype": "<datatype:service>",
-				"title": "<title:string>",
-				"bbox": "",
-				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
-				"language": "<language:langcode>",
-				"copyright": "<copyright:string>",
-				"author": "<author:string>",
-				"publisher": "<publisher:string>",
-				"modified": "<modified:datetime>",
-				"abstract": "<abstract:string>",
-				"license": "<license:string>"
-			},
-			"layer": [{
-				"id": "<id:string>",
-				"title": "<title:string>",
-				"bbox": ""
-			}, ...]
-		], ...}
+		}, ...]
 	}
 
-##4.3 Auflistung der Kommentare zu Geodatensätze
+##4.5 Auflistung der Kommentare zu Geodatensätze
 
 **Status**: Specified
 
-**Request**: `GET /geodata/<idGeoData:int>/comments/`
+**Request**: 
+
+	POST /geodata/<idGeoData:int>/comments/
+	{
+		"q": "<keywords:string>",
+		"bbox": "<bbox:wkt>",
+		"radius": "<radiusInKm:int>",
+		"start": "<start:datetime>",
+		"end": "<end:datetime>",
+		"minrating": <rating:int>,
+		"metadata": <searchInMetadata:boolean>
+	}
+
+Optional parameters:
+
++ q
++ radius (defaults to BBox area)
++ start
++ end
++ minrating
++ metadata (default: false)
 
 **Response**:
 
@@ -775,7 +684,6 @@ _When available:_
 				"start": "<start:datetime>",
 				"end": "<end:datetime>"
 			},
-			"fitToFilter": <fit:boolean>,
 			"user": {
 				"id": <id:int>,
 				"name": "<name:string>",
