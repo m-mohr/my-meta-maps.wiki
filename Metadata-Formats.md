@@ -82,7 +82,9 @@ Implementation reads only single queries and their repective responses for indiv
 + **Parser**: -
 + **Known Issues**: None
 
-## OWS Common (as base for Context, SOS, ...)
+## OWS Common
+
+*Note: Implemented as base for OWS Context, SOS, ... - currently not usable on it's own.*
 
 + **Status**: ToDo
 + **Code**: `owc`
