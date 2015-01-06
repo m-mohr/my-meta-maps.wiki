@@ -1,6 +1,6 @@
 #0 Preface
 
-Version 1.1.2
+Version 1.2.0
 
 **History of changes**
 
