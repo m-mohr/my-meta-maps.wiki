@@ -87,8 +87,8 @@ Implementation reads only single queries and their repective responses for indiv
 *Note: Implemented as base for OWS Context, SOS, ... - currently not usable on it's own.*
 
 + **Status**: ToDo
-+ **Code**: `owc`
-+ **Supported versions**: -
++ **Code**: `ows`
++ **Supported versions**: 1.0, 1.1
 + **Supported data**: -
 + **Detection by Data**: -
 + **Parser**: -
@@ -98,7 +98,7 @@ Implementation reads only single queries and their repective responses for indiv
 
 + **Status**: ToDo
 + **Code**: `owc`
-+ **Supported versions**: -
++ **Supported versions**: 1.0
 + **Supported data**: -
 + **Detection by Data**: -
 + **Parser**: -
@@ -108,10 +108,10 @@ Implementation reads only single queries and their repective responses for indiv
 
 + **Status**: ToDo
 + **Code**: `sos`
-+ **Supported versions**: -
++ **Supported versions**: 1.0
 + **Supported data**: -
 + **Detection by Data**: -
-+ **Parser**: PHP SOS Parser
++ **Parser**: -
 + **Known Issues**: None
 
 ## KML
