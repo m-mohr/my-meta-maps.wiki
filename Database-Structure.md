@@ -67,8 +67,8 @@ Stores the *unique* URL to the geo data set.
 + **author** `nullable text`  
 + **copyright** `nullable text`  
 + **license** `nullable text`  
-+ **creation** `nullable timestamp`  
-+ **modified** `nullable timestamp`  
++ **begin** `nullable timestamp`  
++ **end** `nullable timestamp`  
 + **language** `nullable varchar`  
 Optional two character ISO 639-1 language code.
 + **bbox** `nullable polygon:4326`  
