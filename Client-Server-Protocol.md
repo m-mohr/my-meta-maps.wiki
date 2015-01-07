@@ -8,7 +8,7 @@ Version 1.2.0
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
 3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
 4. 05.01.2015 20:00 - 1.1.2 - Datatype of URLs has to be specified. Removed automatic detection capabilities.
-5. 06.01.2015 15:00 - 1.2.0 - Removed junk request. Added filter operations for comments. Merged location/radius and bbox based filter.
+5. 06.01.2015 15:00 - 1.2.0 - Removed junk request. Added filter operations for comments. Merged location/radius and bbox based filter. Changed modified and creation time from geodata to begin and end time.
 
 **General definitions**
 
@@ -423,12 +423,12 @@ _On success:_
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
+				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
-				"modified": "<modified:datetime>",
+				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
 			},
@@ -503,12 +503,12 @@ Optional parameters:
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
+				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
-				"modified": "<modified:datetime>",
+				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
 			},
@@ -603,12 +603,12 @@ Optional parameters:
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
+				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
 				"publisher": "<publisher:string>",
-				"modified": "<modified:datetime>",
+				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
 			},
@@ -660,12 +660,12 @@ _When available:_
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"creation": "<creationTime:datetime>",
+				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
 				"publisher": "<publisher:string>"
-				"modified": "<modified:datetime>",
+				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
 			},
