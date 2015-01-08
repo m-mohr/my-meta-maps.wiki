@@ -8,7 +8,7 @@ All services are implemented without transactional or other extensions, like WFS
 + **Supported data**: Bounding Box, Title, Description, Keywords, Author, License, Layer (Name, Title, Bounding Box)
 + **Detection by Data**: Supported by regular expression matching for WMS_Capabilities or WMT_MS_Capabilities root node.
 + **Parser**: SimpleXML, XPath
-+ **Known Issues**: BBox can't be read from EX_GeographicBoundingBox, only LatLonBoundingBox and BoundingBox supported.
++ **Known Issues**: -
 
 ## OGC WMTS
 
