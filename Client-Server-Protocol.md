@@ -329,7 +329,7 @@ _On failure/error:_
 
 	HTTP 1.1 404 Not Found
 
-##2.1 Change language
+##2.2 Change language
 
 **Status**: Specified / Implemented
 
