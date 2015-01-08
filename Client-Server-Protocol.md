@@ -337,7 +337,14 @@ _On failure/error:_
 
 **Response**:
 
+_On success:_
+
 	HTTP 1.1 200 OK
+	{}
+
+_On failure/error:_
+
+	HTTP 1.1 409 Conflict
 	{}
 
 #3 Request list of active basemaps
