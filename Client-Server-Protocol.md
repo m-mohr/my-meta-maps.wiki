@@ -9,7 +9,7 @@ Version 1.2.1
 3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
 4. 05.01.2015 20:00 - 1.1.2 - Datatype of URLs has to be specified. Removed automatic detection capabilities.
 5. 06.01.2015 15:00 - 1.2.0 - Removed junk request. Added filter operations for comments. Merged location/radius and bbox based filter. Changed modified and creation time from geodata to begin and end time.
-6. 08.01.2015 23:00 - 1.2.1 - Language route returns JavaScript instead of JSON.
+6. 08.01.2015 23:00 - 1.2.1 - Language route returns JavaScript instead of JSON, separate route to change language.
 
 **General definitions**
 
@@ -328,6 +328,17 @@ _On success:_
 _On failure/error:_
 
 	HTTP 1.1 404 Not Found
+
+##2.1 Change language
+
+**Status**: Specified / Implemented
+
+**Request**: `POST /language/<language:langcode>`
+
+**Response**:
+
+	HTTP 1.1 200 OK
+	{}
 
 #3 Request list of active basemaps
 
