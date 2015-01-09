@@ -383,7 +383,7 @@ Optional parameters:
 
 _On success:_
 
-See the response in chapter 4.3.
+See the response in chapter 4.2.
 
 _On failure/error:_
 
