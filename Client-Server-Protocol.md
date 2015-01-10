@@ -277,14 +277,19 @@ Available types of data (keys) you can check:
 
 **Response**:
 
-_When data is valid / ok:_
+_When value is valid / ok:_
 
 	HTTP 1.1 200 OK
 	{}
 
-_When data is invalid / not ok:_
+_When value is invalid / not ok:_
 
 	HTTP 1.1 409 Conflict
+	{}
+
+_When request is wrong (e.g. wrong parameters):_
+
+	HTTP 1.1 404 Not Found
 	{}
 
 ##1.7 Send keep-alive request for the session
