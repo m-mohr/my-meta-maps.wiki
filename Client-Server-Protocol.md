@@ -322,10 +322,10 @@ _On success:_
 			"url": "<url:string>",
 			"name": "<name:string>"
 		}, ...],
-		"datatypes": [{
-			"code": "<datatype:service>",
-			"name": "<name:string>"
-		}, ...]
+		"datatypes": {
+			"<datatype:service>": "<name:string>",
+			...
+		}
 	};
 	var phrases = {
 		"<key:string>": "<key:value>",
