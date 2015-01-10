@@ -272,8 +272,8 @@ _If not logged in:_
 
 Available types of data (keys) you can check:
 
-+ `email`: Checks whether the specified value (email adress) is not already in use.
-+ `name`: Checks whether the specified value (user name) is not taken yet.
++ `email`: Checks whether the specified value (email adress) is not already in use. Also check general validity.
++ `name`: Checks whether the specified value (user name) is not taken yet. Also check general validity.
 
 **Response**:
 
@@ -285,7 +285,9 @@ _When value is valid / ok:_
 _When value is invalid / not ok:_
 
 	HTTP 1.1 409 Conflict
-	{}
+	{
+	    "<key:string>": "<errorMessage:string>"
+	}
 
 _When request is wrong (e.g. wrong parameters):_
 
