@@ -1,15 +1,13 @@
 #0 Preface
 
-Version 1.2.1
+Version 1.3.0
 
 **History of changes**
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
-2. 21.12.2014 01:00 - 1.1.0 - Changed POST requests to JSON format, changed auth and user management requests and responses, added metadata search filter, avoid session keys if possible, changed password reset api, return documents as html only, added data types, bugfixes.
-3. 26.12.2014 17:00 - 1.1.1 - Specified date/time format, added possibility to select a layer and a datatype for the metadata URLs
-4. 05.01.2015 20:00 - 1.1.2 - Datatype of URLs has to be specified. Removed automatic detection capabilities.
-5. 06.01.2015 15:00 - 1.2.0 - Removed junk request. Added filter operations for comments. Merged location/radius and bbox based filter. Changed modified and creation time from geodata to begin and end time.
-6. 08.01.2015 23:00 - 1.2.1 - Language route returns JavaScript instead of JSON. Replaced layer data in geodata responses with comment count.
+2. 21.12.2014 01:00 - 1.1.0 - Changed POST request body to JSON format, changed auth and user management API, added metadata search filter, replaces session keys with cookie handling, return documents as HTML, added/specified data types, added possibility to select a layer and a datatype for the metadata URLs, geodata datatype changes, bugfixes.
+5. 06.01.2015 15:00 - 1.2.0 - Removed junk geodata request, added filter operation for comment, merged location/radius and bbox based filter, replaced modified and creation time in geodata to begin and end time.
+6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count.
 
 **General definitions**
 
@@ -305,52 +303,44 @@ _When data is invalid / not ok:_
 		}
 	}
 
-#2 Language
-
-Request language file with phrases for translation
+#2 Configuration
 
 **Status**: Specified / Implemented
 
-**Request**: `GET /language/<language:langcode>`
+**Request**: `GET /config`
 
 **Response**:
-
-`Content-Type: text/javascript`
 
 _On success:_
 
 	HTTP 1.1 200 OK
+	Content-Type: text/javascript; charset=utf-8
+	var config = {
+		"debug": <debugMode:boolean>,
+		"locale": <language:langcode>,
+		"basemaps": [{
+			"url": "<url:string>",
+			"name": "<name:string>"
+		}, ...],
+		"datatypes": [{
+			"code": "<datatype:service>",
+			"name": "<name:string>"
+		}, ...]
+	};
 	var phrases = {
 		"<key:string>": "<key:value>",
 		...
-	}
+	};
 
 _On failure/error:_
 
 	HTTP 1.1 404 Not Found
 
-#3 Request list of active basemaps
+#3 Geo data sets and comments
 
-**Status**: Specified / Implemented
+##3.1 Adding geodata and comments
 
-**Request**: `GET /basemaps`
-
-**Response**:
-
-	HTTP 1.1 200 OK
-	{
-		"basemaps": [{
-			"url": "<url:string>",
-			"name": "<name:string>"
-		}, ...]
-	}
-
-
-#4 Geo data sets and comments
-
-##4.1 Adding geodata and comments
-
-###4.1.1 Save data
+##3.1.1 Save data
 
 **Status**: Specified / Implemented
 
@@ -393,7 +383,7 @@ _On failure/error:_
 		...
 	}
 
-###4.1.2 Read metadata (check validity of URL)
+###3.1.2 Read metadata (check validity of URL)
 
 **Status**: Specified / Implemented
 
@@ -446,23 +436,7 @@ _On failure/error:_
 		"<nameOfField:string>": "<errorMessage:string>"
 	}
 
-###4.1.3 Read list of supported metadata formats
-
-**Status**: Specified / Implemented
-
-**Request**: `GET /geodata/formats`
-
-**Response**:
-
-	HTTP 1.1 200 OK
-	{
-		"formats": [{
-			"code": "<datatype:service>",
-			"name": "<name:string>"
-		}, ...]
-	}
-
-##4.2 List of geo data sets (with search/filter options)
+##3.2 List of geo data sets (with search/filter options)
 
 **Status**: Specified
 
@@ -515,7 +489,7 @@ Optional parameters:
 		}, ...]
 	}
 
-###4.3 Auto-complete for the search keywords
+###3.3 Auto-complete for the search keywords
 
 **Status**: Specified
 
@@ -536,9 +510,9 @@ Optional parameters:
 		"keywords": ["<keyword1:string>", "<keyword2:string>", ...]
 	}
 
-###4.4 Permanent links for search results
+###3.4 Permanent links for search results
 
-####4.4.1 Save permalink
+####3.4.1 Save permalink
 
 **Status**: Specified
 
@@ -571,7 +545,7 @@ Optional parameters:
 		"permalink": "<permalink>"
 	}
 
-####4.4.2 Load permalink
+####3.4.2 Load permalink
 
 **Status**: Specified
 
@@ -611,7 +585,7 @@ Optional parameters:
 		}, ...]
 	}
 
-##4.5 Auflistung der Kommentare zu Geodatensätze
+##3.5 Auflistung der Kommentare zu Geodatensätze
 
 **Status**: Specified
 
@@ -701,7 +675,7 @@ _On failure/error:_
 	HTTP 1.1 409 Conflict
 	{}
 
-#5 Templates and pages (e.g. user guide and imprint)
+#4 Templates and pages (e.g. user guide and imprint)
 
 **Status**: Specified / Implemented
 
@@ -718,6 +692,6 @@ Page can be one of the following:
 	Content-Type: text/html; charset=utf-8
 	<content:html>
 
-#6 Access to the external API
+#5 Access to the external API
 
 See [[External API|External-API]] for more information.
