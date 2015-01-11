@@ -117,10 +117,10 @@ Implementation reads only single queries and their respective responses for indi
 + **Status**: Implemented
 + **Code**: `sos`
 + **Supported versions**: 1.0
-+ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
++ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (Partially), End (Partially), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
-+ **Parser**: SimpleXML, XPath
-+ **Known Issues**: None
++ **Parser**: SimpleXML, XPath, RegExp (timestamps)
++ **Known Issues**: Begin and end times are only partially supported by RegExp matching.
 + **Examples**: http://sdf.ndbc.noaa.gov/sos/server.php | http://fluggs.wupperverband.de/sos/sos | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos
 
 ## KML
