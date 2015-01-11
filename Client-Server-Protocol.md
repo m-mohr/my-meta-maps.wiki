@@ -545,10 +545,17 @@ Optional parameters:
 
 **Response**:
 
+_On success:_
+
 	HTTP 1.1 200 OK
 	{
 		"permalink": "<permalink>"
 	}
+
+_On error:_
+
+	HTTP 1.1 409 Conflict
+	{}
 
 ####3.4.2 Load permalink
 
