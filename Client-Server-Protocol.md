@@ -6,8 +6,8 @@ Version 1.3.0
 
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST request body to JSON format, changed auth and user management API, added metadata search filter, replaces session keys with cookie handling, return documents as HTML, added/specified data types, added possibility to select a layer and a datatype for the metadata URLs, geodata datatype changes, bugfixes.
-5. 06.01.2015 15:00 - 1.2.0 - Removed junk geodata request, added filter operation for comment, merged location/radius and bbox based filter, replaced modified and creation time in geodata to begin and end time.
-6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count.
+5. 06.01.2015 15:00 - 1.2.0 - Removed junk geodata request, added filter operation for comment, merged location/radius and bbox based filter, replaced modified and creation time in geodata to start and end time.
+6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count, standardized start/end time handling, simplified permalink requests.
 
 **General definitions**
 
@@ -419,13 +419,15 @@ _On success:_
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
-				"license": "<license:string>"
+				"license": "<license:string>",
+				"time": {
+					"start": "<startTime:datetime>",
+					"end": "<endTime:datetime>"
+				}
 			},
 			"layer": [{
 				"id": "<id:string>",
@@ -483,13 +485,15 @@ Optional parameters:
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
-				"license": "<license:string>"
+				"license": "<license:string>",
+				"time": {
+					"start": "<startTime:datetime>",
+					"end": "<endTime:datetime>"
+				}
 			}
 		}, ...]
 	}
@@ -573,10 +577,12 @@ _When available:_
 			"q": "<keywords:string>",
 			"bbox": "<bbox:wkt>",
 			"radius": "<radiusinKm:int>",
-			"start": "<start:datetime>",
-			"end": "<end:datetime>",
 			"minrating": "<rating:int>",
-			"metadata": <searchInMetadata:boolean>
+			"metadata": <searchInMetadata:boolean>,
+			"time": {
+				"start": "<startTime:datetime>",
+				"end": "<endTime:datetime>"
+			}
 		}
 	}
 
@@ -596,10 +602,12 @@ _When not found:_
 		"q": "<keywords:string>",
 		"bbox": "<bbox:wkt>",
 		"radius": "<radiusInKm:int>",
-		"start": "<start:datetime>",
-		"end": "<end:datetime>",
 		"minrating": <rating:int>,
-		"metadata": <searchInMetadata:boolean>
+		"metadata": <searchInMetadata:boolean>,
+		"time": {
+			"start": "<startTime:datetime>",
+			"end": "<endTime:datetime>"
+		}
 	}
 
 Optional parameters:
@@ -628,18 +636,22 @@ _When available:_
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"beginTime": "<beginTime:datetime>",
-				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
-				"license": "<license:string>"
+				"license": "<license:string>",
+				"time": {
+					"start": "<startTime:datetime>",
+					"end": "<endTime:datetime>"
+				}
 			},
 			"comments": [{
 				"id": <id:int>,
 				"text": "<text:string>",
 				"rating": <rating:int>,
 				"geometry": "<geometry:wkt>",
-				"beginTime": "<beginTime:datetime>",
-				"endTime": "<endTime:datetime>",
+				"time": {
+					"start": "<startTime:datetime>",
+					"end": "<endTime:datetime>"
+				},
 				"user": {
 					"id": <id:int>,
 					"name": "<name:string>"
@@ -654,8 +666,10 @@ _When available:_
 					"text": "<text:string>",
 					"rating": <rating:int>,
 					"geometry": "<geometry:wkt>",
-					"beginTime": "<beginTime:datetime>",
-					"endTime": "<endTime:datetime>",
+					"time": {
+						"start": "<startTime:datetime>",
+						"end": "<endTime:datetime>"
+					},
 					"user": {
 						"id": <id:int>,
 						"name": "<name:string>"
