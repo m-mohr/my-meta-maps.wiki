@@ -565,6 +565,8 @@ _On error:_
 
 **Response**:
 
+_When available:_
+
 	HTTP 1.1 200 OK
 	{
 		"permalink": {
@@ -577,6 +579,11 @@ _On error:_
 			"metadata": <searchInMetadata:boolean>
 		}
 	}
+
+_When not found:_
+
+	HTTP 1.1 404 Not Found
+	{}
 
 ##3.5 Auflistung der Kommentare zu Geodatensätze
 
