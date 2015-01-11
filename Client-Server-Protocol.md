@@ -423,7 +423,6 @@ _On success:_
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"publisher": "<publisher:string>",
 				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
@@ -488,7 +487,6 @@ Optional parameters:
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"publisher": "<publisher:string>",
 				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
@@ -584,7 +582,6 @@ Optional parameters:
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"publisher": "<publisher:string>",
 				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
@@ -636,7 +633,6 @@ _When available:_
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
-				"publisher": "<publisher:string>"
 				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
