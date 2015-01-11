@@ -9,7 +9,7 @@ All services are implemented without transactional or other extensions, like WFS
 + **Detection by Data**: Supported by regular expression matching for WMS_Capabilities or WMT_MS_Capabilities root node.
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: None
-+ **Examples**: http://www.wms.nrw.de/umwelt/forst/hangneigung? | http://www.wms.nrw.de/umwelt/boden/stobo? | http://www.wms.nrw.de/umwelt/forst/forstamtsgr? | http://www.wms.nrw.de/umwelt/gewstat3c? | http://www.wms.nrw.de/umwelt/linfos? | http://www.wms.nrw.de/umwelt/forst/waldNRW? | http://www.wms.nrw.de/umwelt/wasser/wsg? | http://www.wms.nrw.de/geobasis/wms_nw_dgk5? | http://www.wms.nrw.de/geobasis/wms_nw_dtk10? 
++ **Examples**: http://www.wms.nrw.de/umwelt/forst/hangneigung | http://www.wms.nrw.de/umwelt/boden/stobo | http://www.wms.nrw.de/umwelt/forst/forstamtsgr | http://www.wms.nrw.de/umwelt/gewstat3c | http://www.wms.nrw.de/umwelt/linfos | http://www.wms.nrw.de/umwelt/forst/waldNRW | http://www.wms.nrw.de/umwelt/wasser/wsg | http://www.wms.nrw.de/geobasis/wms_nw_dgk5 | http://www.wms.nrw.de/geobasis/wms_nw_dtk10 
 
 ## OGC WMTS
 
@@ -121,7 +121,7 @@ Implementation reads only single queries and their respective responses for indi
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: None
-+ **Examples**: http://sdf.ndbc.noaa.gov/sos/server.php? | http://fluggs.wupperverband.de/sos/sos? | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos?
++ **Examples**: http://sdf.ndbc.noaa.gov/sos/server.php | http://fluggs.wupperverband.de/sos/sos | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos
 
 ## KML
 
