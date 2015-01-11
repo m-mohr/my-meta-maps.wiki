@@ -8,7 +8,8 @@ All services are implemented without transactional or other extensions, like WFS
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (X), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by regular expression matching for WMS_Capabilities or WMT_MS_Capabilities root node.
 + **Parser**: SimpleXML, XPath
-+ **Known Issues**: -
++ **Known Issues**: None
++ **Examples**: http://www.wms.nrw.de/umwelt/forst/hangneigung? | http://www.wms.nrw.de/umwelt/boden/stobo? | http://www.wms.nrw.de/umwelt/forst/forstamtsgr? | http://www.wms.nrw.de/umwelt/gewstat3c? | http://www.wms.nrw.de/umwelt/linfos? | http://www.wms.nrw.de/umwelt/forst/waldNRW? | http://www.wms.nrw.de/umwelt/wasser/wsg? | http://www.wms.nrw.de/geobasis/wms_nw_dgk5? | http://www.wms.nrw.de/geobasis/wms_nw_dtk10? 
 
 ## OGC WMTS
 
@@ -19,6 +20,7 @@ All services are implemented without transactional or other extensions, like WFS
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## OGC WFS
 
@@ -29,10 +31,11 @@ All services are implemented without transactional or other extensions, like WFS
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## OGC Catalogue Service (for the Web)
 
-Implementation reads only single queries and their repective responses for individual data sets.
+Implementation reads only single queries and their respective responses for individual data sets.
 
 + **Status**: ToDo
 + **Code**: `csw`
@@ -41,6 +44,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: IMP
 + **Known Issues**: None
++ **Examples**: -
 
 ## OGC WCS
 
@@ -51,6 +55,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## GML
 
@@ -61,6 +66,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## ISO 19119
 
@@ -71,6 +77,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## ISO 19115
 
@@ -81,6 +88,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
 
 ## OWS Common
 
@@ -91,6 +99,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: Currently not usable on it's own. Base class for OGC SOS.
++ **Examples**: -
 
 ## OWS Context
 
@@ -101,6 +110,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: None
++ **Examples**: -
 
 ## OGC SOS (Sensor Observation Service)
 
@@ -111,6 +121,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
 + **Parser**: SimpleXML, XPath
 + **Known Issues**: None
++ **Examples**: http://sdf.ndbc.noaa.gov/sos/server.php? | http://fluggs.wupperverband.de/sos/sos? | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos?
 
 ## KML
 
@@ -121,6 +132,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: GeoPHP
 + **Known Issues**: None
++ **Examples**: -
 
 ## RDF
 
@@ -131,6 +143,7 @@ Implementation reads only single queries and their repective responses for indiv
 + **Detection by Data**: -
 + **Parser**: EasyRDF
 + **Known Issues**: None
++ **Examples**: -
 
 ## microformats
 
@@ -142,6 +155,7 @@ h/p-geo, p-latitude, p-longitude (Bounding Box, one or more points are merged to
 + **Detection by Data**: Supported by (pre-)parsing the data
 + **Parser**: php-mf2
 + **Known Issues**: None
++ **Examples**: http://microformatshiv.com/h-geo.html
 
 ## Dublin Core
 
@@ -152,3 +166,4 @@ h/p-geo, p-latitude, p-longitude (Bounding Box, one or more points are merged to
 + **Detection by Data**: -
 + **Parser**: -
 + **Known Issues**: None
++ **Examples**: -
