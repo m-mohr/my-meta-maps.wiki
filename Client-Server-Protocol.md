@@ -373,14 +373,14 @@ Optional parameters:
 + end
 + rating
 + layer
-+ title (only optional when URL is already existant, see chapter 4.1.2)
-+ datatype (only optional when URL is already existant, see chapter 4.1.2)
++ title (only optional when URL is already existant, see chapter 3.1.2)
++ datatype (only optional when URL is already existant, see chapter 3.1.2)
 
 **Response**:
 
 _On success:_
 
-See the response in chapter 4.2.
+See the response in chapter 3.2.
 
 _On failure/error:_
 
