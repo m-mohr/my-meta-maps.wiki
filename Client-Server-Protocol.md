@@ -575,25 +575,7 @@ _On error:_
 			"end": "<end:datetime>",
 			"minrating": "<rating:int>",
 			"metadata": <searchInMetadata:boolean>
-		},
-		"geodata": [{
-			"id": <id:int>,
-			"url": "<url:string>",
-			"comments": <commentCount:integer>,
-			"metadata": {
-				"datatype": "<datatype:service>",
-				"title": "<title:string>",
-				"bbox": "<bbox:wkt>",
-				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"beginTime": "<beginTime:datetime>",
-				"language": "<language:langcode>",
-				"copyright": "<copyright:string>",
-				"author": "<author:string>",
-				"endTime": "<endTime:datetime>",
-				"abstract": "<abstract:string>",
-				"license": "<license:string>"
-			}
-		}, ...]
+		}
 	}
 
 ##3.5 Auflistung der Kommentare zu Geodatensätze
@@ -636,10 +618,10 @@ _When available:_
 				"title": "<title:string>",
 				"bbox": "<bbox:wkt>",
 				"keywords": ["<keyword1:string>", "<keyword2:string>", ...],
-				"beginTime": "<beginTime:datetime>",
 				"language": "<language:langcode>",
 				"copyright": "<copyright:string>",
 				"author": "<author:string>",
+				"beginTime": "<beginTime:datetime>",
 				"endTime": "<endTime:datetime>",
 				"abstract": "<abstract:string>",
 				"license": "<license:string>"
@@ -679,6 +661,8 @@ _When available:_
 			}, ...]
 		}
 	}
+
+*Note: For anonymous users the user entry is null.*
 
 _On failure/error:_
 
