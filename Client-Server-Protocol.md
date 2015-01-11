@@ -444,7 +444,7 @@ _On failure/error:_
 
 ##3.2 List of geo data sets (with search/filter options)
 
-**Status**: Specified
+**Status**: Specified / Partially Implemented
 
 **Request**: 
 
@@ -519,7 +519,7 @@ Optional parameters:
 
 ####3.4.1 Save permalink
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -559,7 +559,7 @@ _On error:_
 
 ####3.4.2 Load permalink
 
-**Status**: Specified
+**Status**: Specified / Implemented
 
 **Request**: `GET /geodata/search/load/<id:hash>`
 
@@ -580,7 +580,7 @@ _On error:_
 
 ##3.5 Auflistung der Kommentare zu Geodatensätze
 
-**Status**: Specified
+**Status**: Specified / Partially Implemented
 
 **Request**: 
 
@@ -631,10 +631,8 @@ _When available:_
 				"text": "<text:string>",
 				"rating": <rating:int>,
 				"geometry": "<geometry:wkt>",
-				"time": {
-					"start": "<start:datetime>",
-					"end": "<end:datetime>"
-				},
+				"beginTime": "<beginTime:datetime>",
+				"endTime": "<endTime:datetime>",
 				"user": {
 					"id": <id:int>,
 					"name": "<name:string>"
@@ -649,10 +647,8 @@ _When available:_
 					"text": "<text:string>",
 					"rating": <rating:int>,
 					"geometry": "<geometry:wkt>",
-					"time": {
-						"start": "<start:datetime>",
-						"end": "<end:datetime>"
-					},
+					"beginTime": "<beginTime:datetime>",
+					"endTime": "<endTime:datetime>",
 					"user": {
 						"id": <id:int>,
 						"name": "<name:string>"
