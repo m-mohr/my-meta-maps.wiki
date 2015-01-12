@@ -7,7 +7,8 @@ Version 1.3.0
 1. 04.12.2014 14:00 - 1.0.0 - Initial version
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST request body to JSON format, changed auth and user management API, added metadata search filter, replaces session keys with cookie handling, return documents as HTML, added/specified data types, added possibility to select a layer and a datatype for the metadata URLs, geodata datatype changes, bugfixes.
 5. 06.01.2015 15:00 - 1.2.0 - Removed junk geodata request, added filter operation for comment, merged location/radius and bbox based filter, replaced modified and creation time in geodata to start and end time.
-6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count, standardized start/end time handling, simplified permalink requests.
+6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count.
+7. 12.01.2015 18:00 - 1.4.0 - Standardised start/end time handling; added permalinks, avg ratings und comment requests.
 
 **General definitions**
 
@@ -413,6 +414,7 @@ _On success:_
 		"geodata": {
 			"id": <id:int>,
 			"url": "<url:string>",
+			"permalink": "<url:string>",
 			"isNew": <isNewUrl:boolean>,
 			"metadata": {
 				"datatype": "<datatype:service>",
@@ -479,6 +481,7 @@ Optional parameters:
 		"geodata": [{
 			"id": <id:int>,
 			"url": "<url:string>",
+			"permalink": "<url:string>",
 			"comments": <commentCount:integer>,
 			"metadata": {
 				"datatype": "<datatype:service>",
@@ -628,6 +631,15 @@ _When available:_
 		"geodata": {
 			"id": <id:int>,
 			"url": "<url:string>",
+			"permalink": "<url:string>",
+			"ratingAvg": {
+				"all": <rating:double>,
+				"filtered": <rating:double>
+			},
+			"commentCount": {
+				"all": <count:int>,
+				"filtered": <count:int>
+			},
 			"metadata": {
 				"datatype": "<datatype:service>",
 				"title": "<title:string>",
@@ -645,6 +657,7 @@ _When available:_
 			},
 			"comments": [{
 				"id": <id:int>,
+				"permalink": "<url:string>",
 				"text": "<text:string>",
 				"rating": <rating:int>,
 				"geometry": "<geometry:wkt>",
@@ -663,6 +676,7 @@ _When available:_
 				"bbox": "<bbox:wkt>",
 				"comments": [{
 					"id": <id:int>,
+					"permalink": "<url:string>",
 					"text": "<text:string>",
 					"rating": <rating:int>,
 					"geometry": "<geometry:wkt>",
