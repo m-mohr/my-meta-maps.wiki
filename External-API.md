@@ -36,15 +36,16 @@ Das Antwortdokument entspricht folgendem Schema und ist im UTF-8 - Format encodi
 
 	{
 		"resource": "http://link-to-the.resource/of?thisdocument",
-		"itemUnderReview": "http://url.to.dataset?that_is/available&amp;online",
 		"comments": [
 			{
 				"id": "http://geocomment.com/comment/100",
-				"text": "This is the user-generated comment text"
+				"text": "This is the user-generated comment text",
+				"itemUnderReview": "http://url.to.dataset?that_is/available&amp;online"
 			},
 			{
 				"id": "http://geocomment.com/comment/200",
 				"text": "This is another comment text",
+				"itemUnderReview": "http://url.to.dataset?that_is/available&amp;online",
 				"rating": 4
 			}
 		]
@@ -82,16 +83,16 @@ Das Antwortdokument entspricht folgendem Schema und ist im UTF-8 - Format encodi
 									"type": "string",
 									"id": "http://jsonschema.net/comments/1/text",
 									"required": true
+								},
+								"itemUnderReview": {
+									"type": "string",
+									"id": "http://jsonschema.net/itemUnderReview",
+									"required": true
 								}
 							}
 						}
 
 
-			},
-			"itemUnderReview": {
-				"type": "string",
-				"id": "http://jsonschema.net/itemUnderReview",
-				"required": true
 			},
 			"resource": {
 				"type": "string",
