@@ -1,6 +1,6 @@
 #0 Preface
 
-Version 1.3.0
+Version 1.4.0
 
 **History of changes**
 
@@ -8,7 +8,7 @@ Version 1.3.0
 2. 21.12.2014 01:00 - 1.1.0 - Changed POST request body to JSON format, changed auth and user management API, added metadata search filter, replaces session keys with cookie handling, return documents as HTML, added/specified data types, added possibility to select a layer and a datatype for the metadata URLs, geodata datatype changes, bugfixes.
 5. 06.01.2015 15:00 - 1.2.0 - Removed junk geodata request, added filter operation for comment, merged location/radius and bbox based filter, replaced modified and creation time in geodata to start and end time.
 6. 10.01.2015 01:00 - 1.3.0 - Basemaps, language phrases and other config merged to/added to a new config JS-API, replaced layer data in geodata responses with comment count.
-7. 12.01.2015 18:00 - 1.4.0 - Standardised start/end time handling; added permalinks, avg ratings und comment requests.
+7. 12.01.2015 18:00 - 1.4.0 - Standardised start/end time handling; added permalinks, avg ratings und comment requests, added comment ID filter.
 
 **General definitions**
 
@@ -448,7 +448,7 @@ _On failure/error:_
 
 ##3.2 List of geo data sets (with search/filter options)
 
-**Status**: Specified / Partially Implemented
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -596,7 +596,7 @@ _When not found:_
 
 ##3.5 Auflistung der Kommentare zu Geodatensätze
 
-**Status**: Specified / Partially Implemented
+**Status**: Specified / Implemented
 
 **Request**: 
 
@@ -610,7 +610,8 @@ _When not found:_
 		"time": {
 			"start": "<startTime:datetime>",
 			"end": "<endTime:datetime>"
-		}
+		},
+		"comment": <commendID:int>,
 	}
 
 Optional parameters:
@@ -621,6 +622,7 @@ Optional parameters:
 + end
 + minrating
 + metadata (default: false)
++ comment
 
 **Response**:
 
