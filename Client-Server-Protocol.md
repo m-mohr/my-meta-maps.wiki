@@ -326,6 +326,9 @@ _On success:_
 	var config = {
 		"debug": <debugMode:boolean>,
 		"locale": <language:langcode>,
+		"datepicker": {
+			"format": "<dateFormat>",
+		},
 		"basemaps": [{
 			"url": "<url:string>",
 			"name": "<name:string>"
