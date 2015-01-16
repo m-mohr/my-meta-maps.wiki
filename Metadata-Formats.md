@@ -18,7 +18,7 @@ All services are implemented without transactional or other extensions, like WFS
 + **Supported versions**: 1.0
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by parsing the XML file, looking for the namespace URI  and checking the ServiceType tag.
-+ **Parser**: SimpleXML, XPath
++ **Parser**: SimpleXML, XPath - OWS Common
 + **Known Issues**: You need to specify the Metadata URL, we cannot parse the service URL.
 + **Examples**: http://www.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
 
@@ -48,14 +48,14 @@ Implementation reads only single queries and their respective responses for indi
 
 ## OGC WCS
 
-+ **Status**: ToDo
++ **Status**: Implemented
 + **Code**: `wcs`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
++ **Supported versions**: 1.1 - 2.0.1
++ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
++ **Detection by Data**: Supported by parsing the XML file, looking for the namespace URI  and checking the ServiceType tag.
++ **Parser**: SimpleXML, XPath - OWS Common
 + **Known Issues**: None
-+ **Examples**: -
++ **Examples**: http://ogi.state.ok.us/geoserver/wcs?REQUEST=GetCapabilities&SERVICE=WCS
 
 ## GML
 
