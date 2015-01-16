@@ -4,7 +4,6 @@ Here you can find all the documentation you need to know to succeed with My Meta
 
 **Getting started**
 + [[Introduction|Introduction]]
-+ [[Features|Features]]
 + [[License|License]]
 + [[Installation|Installation]]
 
