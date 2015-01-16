@@ -8,19 +8,19 @@ All services are implemented without transactional or other extensions, like WFS
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (X), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by regular expression matching for WMS_Capabilities or WMT_MS_Capabilities root node.
 + **Parser**: SimpleXML, XPath
-+ **Known Issues**: None
++ **Known Issues**: Times are not parsed yet
 + **Examples**: http://www.wms.nrw.de/umwelt/forst/hangneigung | http://www.wms.nrw.de/umwelt/boden/stobo | http://www.wms.nrw.de/umwelt/forst/forstamtsgr | http://www.wms.nrw.de/umwelt/gewstat3c | http://www.wms.nrw.de/umwelt/linfos | http://www.wms.nrw.de/umwelt/forst/waldNRW | http://www.wms.nrw.de/umwelt/wasser/wsg | http://www.wms.nrw.de/geobasis/wms_nw_dgk5 | http://www.wms.nrw.de/geobasis/wms_nw_dtk10 
 
 ## OGC WMTS
 
 + **Status**: ToDo
 + **Code**: `wmts`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
++ **Supported versions**: 1.0
++ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
++ **Detection by Data**: Supported by parsing the XML file, looking for the namespace URI  and checking the ServiceType tag.
++ **Parser**: SimpleXML, XPath
++ **Known Issues**: You need to specify the Metadata URL, we cannot parse the service URL.
++ **Examples**: http://www.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
 
 ## OGC WFS
 
@@ -98,7 +98,7 @@ Implementation reads only single queries and their respective responses for indi
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
 + **Parser**: SimpleXML, XPath
-+ **Known Issues**: Currently not usable on it's own. Base class for OGC SOS.
++ **Known Issues**: Currently not usable on it's own. Base class for other services.
 + **Examples**: -
 
 ## OWS Context
@@ -118,10 +118,10 @@ Implementation reads only single queries and their respective responses for indi
 + **Code**: `sos`
 + **Supported versions**: 1.0
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (Partially), End (Partially), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
-+ **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
-+ **Parser**: SimpleXML, XPath, RegExp (timestamps)
-+ **Known Issues**: Begin and end times are only partially supported by RegExp matching.
-+ **Examples**: http://sdf.ndbc.noaa.gov/sos/server.php | http://fluggs.wupperverband.de/sos/sos | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos
++ **Detection by Data**: Supported by parsing the XML file, looking for the namespace URI  and checking the ServiceType tag.
++ **Parser**: SimpleXML, XPath
++ **Known Issues**: Begin and end times might not parse all types of times of GML.
++ **Examples**: http://weatherstation.cti.ac.at:8080/52nSOSv3_CUAS/sos | http://sdf.ndbc.noaa.gov/sos/server.php | http://fluggs.wupperverband.de/sos/sos | http://sensorweb.demo.52north.org/PegelOnlineSOSv2.1/sos
 
 ## KML
 
