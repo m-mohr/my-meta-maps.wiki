@@ -94,7 +94,7 @@ Implementation reads only single queries and their respective responses for indi
 
 + **Status**: Implemented
 + **Code**: `ows`
-+ **Supported versions**: 1.0, 1.1
++ **Supported versions**: 1.0 (full), 1.1 (full), 2.0 (partial)
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
 + **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
 + **Parser**: SimpleXML, XPath
