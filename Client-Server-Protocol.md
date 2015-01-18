@@ -35,12 +35,13 @@ Base URL of the API is `http://<domain>/api/internal/`
 
 ##1.1 Authentification / Log in
 
-**Status**: Partially specified / partially implemented (oauth method missing)
+**Status**: Specified / Implemented
 
 Available authentification methods are:
 
 + `mmm` - My Meta Maps Account
-+ `oauth` - Provider: facebook, github, twitter, google
+
+*Note: OAuth is not supported via Client-Server-API. This is handled without client-side interaction.*
 
 **Request for mmm method**: 
 
@@ -55,19 +56,7 @@ Available authentification methods are:
     
 *Note: the identifier can be either the user name or the email adress.*
 
-**Request for oauth method (unspecified as of yet)**: 
-
-	POST /user/login/oauth
-	{
-		"credentials": {
-			"provider": "<provider:string>",
-			"key": "<key:string>"
-		}
-	}
-
-*Note: The provider must be one of the providers listed above.*
-
-**Response for all methods**:
+**Response**:
 
 _On success:_
 
