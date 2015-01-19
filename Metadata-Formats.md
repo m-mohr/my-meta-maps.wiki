@@ -37,14 +37,14 @@ All services are implemented without transactional or other extensions, like WFS
 
 Implementation reads only single queries and their respective responses for individual data sets.
 
-+ **Status**: ToDo
++ **Status**: Implemented
 + **Code**: `csw`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: IMP
-+ **Known Issues**: None
-+ **Examples**: -
++ **Supported versions**: depends on IMP, probably 1.0 - 2.0.2
++ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (✓), End (✓), Language (✓), BBox (✓), Layer-ID (X), Layer-Name (X), Layer-BBox (X)
++ **Detection by Data**: Parsing the data and checking for availability of results.
++ **Parser**: IMP (Inspire Metadata Parser)
++ **Known Issues**: IMP translates some data; Language is not in ISO 639; Date/Times are probably not in ISO 8601; IMP in general is not very robust against unexpected input therefore we had to turn off error reporting; currently only the first record of the search result is read.
++ **Examples**: https://raw.githubusercontent.com/terrestris/IMP/master/data/inspire-ir-md-series.xml
 
 ## OGC WCS
 
@@ -59,36 +59,15 @@ Implementation reads only single queries and their respective responses for indi
 
 ## GML
 
-+ **Status**: ToDo
-+ **Code**: `gml`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
 
 ## ISO 19119
 
-+ **Status**: ToDo
-+ **Code**: `iso19119`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
 
 ## ISO 19115
 
-+ **Status**: ToDo
-+ **Code**: `iso19115`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
 
 ## OWS Common
 
@@ -103,14 +82,7 @@ Implementation reads only single queries and their respective responses for indi
 
 ## OWS Context
 
-+ **Status**: ToDo
-+ **Code**: `owc`
-+ **Supported versions**: 1.0
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: SimpleXML, XPath
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
 
 ## OGC SOS (Sensor Observation Service)
 
@@ -130,20 +102,13 @@ Implementation reads only single queries and their respective responses for indi
 + **Supported versions**: -
 + **Supported data**: -
 + **Detection by Data**: -
-+ **Parser**: GeoPHP
++ **Parser**: -
 + **Known Issues**: None
 + **Examples**: -
 
 ## RDF
 
-+ **Status**: ToDo
-+ **Code**: `rdf`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: EasyRDF
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
 
 ## microformats
 
@@ -158,12 +123,4 @@ h/p-geo, p-latitude, p-longitude (Bounding Box, one or more points are merged to
 + **Examples**: http://microformatshiv.com/h-geo.html
 
 ## Dublin Core
-
-+ **Status**: ToDo
-+ **Code**: `dc`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
+Delayed
