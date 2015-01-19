@@ -495,7 +495,7 @@ Optional parameters:
 
 ###3.3 Auto-complete for the search keywords
 
-**Status**: Specified
+**Status**: Specified / Implementation DELAYED
 
 **Request**: 
 
