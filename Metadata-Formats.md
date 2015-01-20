@@ -13,7 +13,7 @@ All services are implemented without transactional or other extensions, like WFS
 
 ## OGC WMTS
 
-+ **Status**: ToDo
++ **Status**: Implemented
 + **Code**: `wmts`
 + **Supported versions**: 1.0
 + **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (✓), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
@@ -24,14 +24,14 @@ All services are implemented without transactional or other extensions, like WFS
 
 ## OGC WFS
 
-+ **Status**: ToDo
++ **Status**: Implemented
 + **Code**: `wfs`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
++ **Supported versions**: 1.1 - 2.0.2
++ **Supported data**: Title (✓), Abstract (✓), Keywords (✓), Author (✓), Copyright (X), License (✓), Begin (X), End (X), Language (X), BBox (✓), Layer-ID (✓), Layer-Name (✓), Layer-BBox (✓)
++ **Detection by Data**: Supported by parsing the XML file, looking for the namespace URI  and checking the ServiceType tag.
++ **Parser**: SimpleXML, XPath - OWS Common
 + **Known Issues**: None
-+ **Examples**: -
++ **Examples**: http://www.pegelonline.wsv.de/webservices/gis/aktuell/wfs http://geoserv.weichand.de:8080/geoserver/wfs
 
 ## OGC Catalogue Service (for the Web)
 
