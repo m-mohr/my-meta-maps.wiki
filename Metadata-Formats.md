@@ -97,14 +97,14 @@ Delayed
 
 ## KML
 
-+ **Status**: ToDo
++ **Status**: Implemented
 + **Code**: `kml`
-+ **Supported versions**: -
-+ **Supported data**: -
-+ **Detection by Data**: -
-+ **Parser**: -
-+ **Known Issues**: None
-+ **Examples**: -
++ **Supported versions**: 2.2
++ **Supported data**: Title (✓), Abstract (✓), Keywords (X), Author (✓), Copyright (X), License (X), Begin (X), End (X), Language (X), BBox (✓), Layer-ID (X), Layer-Name (X), Layer-BBox (X)
++ **Detection by Data**: Supported by parsing the XML file and looking for the namespace URI.
++ **Parser**: SimpleXML, XPath
++ **Known Issues**: KMZ (compressed) files are currently not supported.
++ **Examples**: https://developers.google.com/kml/documentation/KML_Samples.kml http://openlayers.org/en/v3.1.1/examples/data/kml/2012-02-10.kml
 
 ## RDF
 
