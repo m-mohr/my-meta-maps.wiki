@@ -16,6 +16,7 @@ Note: We assume that you execute all the cmd line commands with the root directo
 4. Enable the PostGIS extension on your new database using the SQL command `CREATE EXTENSION postgis;`.
 5. Open `app/config/production/database.php` and change the database settings to fit your PostgreSQL installation.
 6. Open `app/config/app.php` and change the settings (url, timezone, key, locale) according to your project environment.
-7. Depending on your server OS you might need to set the `app/storage` permissions recursively to readable, writable and executable. On Linux you can execute `chmod -R 0777 app/storage` (cmd line). Windows usually doesn't need any permissions to be set.
-8. Run `php artisan migrate` (cmd line) to create the needed database tables.
-9. You are done! Visit your web server and My Meta Maps should be shown in your browser.
+7. *Optional*: Open `app/config/packages/socialism/laravel-opauth/config.php` and change the credentials for the OAuth APIs of the supported authentication providers, like Facebook or Google. You can choose which providers you want to enable by setting the credentials or not.
+8. Depending on your server OS you might need to set the `app/storage` permissions recursively to readable, writable and executable. On Linux you can execute `chmod -R 0777 app/storage` (cmd line). Windows usually doesn't need any permissions to be set.
+9. Run `php artisan migrate` (cmd line) to create the needed database tables.
+10. You are done! Visit your web server and My Meta Maps should be shown in your browser.
