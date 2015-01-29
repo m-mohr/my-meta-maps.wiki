@@ -8,6 +8,6 @@ This project was developed by students of B.Sc. Geoinformatics of the [Institute
 + M. Rieping
 + M. Köster
 
-To use or test our web-app visit: http://giv-geosoft2b.uni-muenster.de/ (only inside the network of the University of Münster)
+To use or test our web-app visit: http://giv-geosoft2b.uni-muenster.de *
 
 For development or other code related tasks simply clone or fork the my-meta-maps repository.
