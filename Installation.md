@@ -8,7 +8,7 @@
 Note: There is currently no interface for administrative tasks to manage My Meta Maps. Therefore you might want to install a database management tool like [phpPgAdmin](phppgadmin.sourceforge.net/doku.php) to manage your My Meta Maps content. Check the documentation about the [[database structure|Database-Structure]] to get to know how to manage your data.
 
 ## Set up My Meta Maps
-Note: We assume that you execute all the cmd line commands with the root directory of the web server being the working directory. 
+Note: We assume that you execute all the cmd line commands with the root directory of the web server (where your web documents are stored) being the working directory. 
 
 1. Download the files from this repository and upload them to the root folder of your web server.
 2. Run `composer install` (cmd line) to install all project dependencies.
