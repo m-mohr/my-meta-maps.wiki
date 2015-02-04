@@ -1,6 +1,6 @@
 ## Prepare server
 1. Install [Apache HTTPD](http://httpd.apache.org) 2.2 (or newer) with [mod_rewrite](http://httpd.apache.org/docs/current/mod/mod_rewrite.html) extension. You might also use Nginx as your web server. For instruction on how to set up Nginx check the [Laravel installation instructions](http://laravel.com/docs/4.2/installation#pretty-urls).
-2. Install [PostgreSQL](http://www.postgresql.org) 9.1 (or newer)
+2. Install [PostgreSQL](http://www.postgresql.org) 9.3 (or newer)
 3. Install [PostGIS](http://postgis.net) 2.0 (or newer)
 4. Install [PHP](http://php.net) 5.4 (or newer) with JSON, MCrypt and the other default PHP extensions.
 5. Install [Composer](https://getcomposer.org/)
