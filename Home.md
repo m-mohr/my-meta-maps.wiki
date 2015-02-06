@@ -8,6 +8,7 @@ Here you can find all the documentation you need to know to succeed with My Meta
 + [[Introduction|Introduction]]
 + [[License|License]]
 + [[Installation|Installation]]
++ [Demo](http://giv-geosoft2b.uni-muenster.de/)*
 
 **Usage guidelines**
 + [[User Guide|User-Guide]]
