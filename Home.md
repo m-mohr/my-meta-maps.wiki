@@ -16,6 +16,7 @@ Here you can find all the documentation you need to know to succeed with My Meta
 + [[Database structure|Database-Structure]]
 
 **Technical Aspects**
++ [[Libraries|Libraries]]
 + [[Supported metadata formats|Metadata-Formats]]
 + [[Internal Client-Server-Protocol|Client-Server-Protocol]]
 + [Client side API documentation (JS)](http://giv-geosoft2b.uni-muenster.de:8090/client_api/)*
