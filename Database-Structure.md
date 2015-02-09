@@ -7,20 +7,6 @@ Table used by Laravels migration tools to keep the database structure up to date
 + **migration** `varchar`  
 + **batch** `integer`  
 
-## mmm_basemap
-
-Stores the available basemaps for the maps.
-
-### Columns
-+ **id** `incrementing primary key`  
-Holds the numeric id. Should not be assigned manually.
-+ **name** `varchar`  
-Public name for the basemap that is shown in the basemap or layer chooser of the map.
-+ **url** `varchar`  
-Holds the *unique* full qualified http-URL to the basemap webservice, e.g. a WMS.
-+ **active** `boolean`  
-true if published, false if it should not be used currently.
-
 ## mmm_comment
 
 Stored the comments for the geo data sets and all relevant data.
@@ -59,19 +45,27 @@ Stores the geo data set, including some chosen metadata.
 + **id** `incrementing primary key`  
 Holds the numeric id. Should not be assigned manually.
 + **datatype** `varchar`  
+Datatype (parser code from GeoMetadata service classes) of this geo dataset.
 + **url** `varchar`  
 Stores the *unique* URL to the geo data set. 
 + **title** `text`  
+Title of the geo dataset.
 + **abstract** `nullable text`  
+Parsed abstract/description from the geodata metadata.
 + **keywords** `nullable text`  
+Parsed kaywords from the geodata metadata. Each word is separated by a `|` (this should be normalized further).
 + **author** `nullable text`  
+Parsed author information from the geodata metadata.
 + **copyright** `nullable text`  
+Parsed copyright notice from the geodata metadata.
 + **license** `nullable text`  
+Parsed license text from the geodata metadata.
 + **begin** `nullable timestamp`  
 + **end** `nullable timestamp`  
 + **language** `nullable varchar`  
 Optional two character ISO 639-1 language code.
 + **bbox** `nullable polygon:4326`  
+Bounding box of the layer as polygon in EPSG:4326.
 + **searchtext** `tsvector`  
 Holds the information for the full text search index. This is managed by PostgreSQL automatically and shouldn't be changed manually.
 
@@ -93,6 +87,7 @@ Stores the internal name of the layer. Has a unique constraint together with the
 + **title** `varchar`  
 Stores the public name of the layer.
 + **bbox** `nullable polygon:4326`  
+Bounding box of the layer as polygon in EPSG:4326.
 
 ### Relations
 + mmm_layer *belongs to* mmm_geodata (stored in geodata_id)
@@ -127,12 +122,10 @@ If set to false the keywords are only searched in the texts of the comments. Oth
 Rating from 1 to 5. NULL if no rating is set. 0 is not allowed.
 + **start** `nullable timestamp`  
 + **end** `nullable timestamp`  
-+ **location** `nullable point:4326`  
-Holds the central position for the radius based search. This can not used together with the bbox field.
 + **radius** `nullable integer`  
-Holds the radius for the search in km. This field is only relevant when a location is set.
+Holds the radius for the search in km.
 + **bbox** `nullable polygon:4326`  
-Holds the bounding box for restricting the search. This can not used together with the location field.
+Holds the bounding box for restricting the search.
 
 ## mmm_session
 
